@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://starksean2015-bit.github.io/forms/sitemap.xml
