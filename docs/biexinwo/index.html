@@ -205,6 +205,8 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
 .seal:hover{transform:rotate(3deg) scale(1.06)}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.18em;color:var(--sig);text-transform:uppercase}
 .eyebrow::before{content:"";width:26px;height:1px;background:var(--sig)}
+.eyebrow{flex-wrap:wrap;row-gap:6px}
+.eyebrow span{white-space:nowrap}
 .eyebrow .zh{font-family:var(--cjk);letter-spacing:.2em}
 .lede{margin-top:18px;font-weight:900;font-size:clamp(26px,3.8vw,45px);line-height:1.4;max-width:17em}
 .lede.en{font-family:var(--tech);font-weight:700;line-height:1.2;max-width:19em}
@@ -227,8 +229,58 @@ html.en .btn{font-family:var(--tech);font-weight:600;letter-spacing:.03em}
   .cell{width:128px;height:128px;font-size:88px}
 }
 </style>
+<style>
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+.idbar{position:relative;border-bottom:1px solid var(--line);background:linear-gradient(90deg,color-mix(in srgb,var(--sig) 9%,transparent),transparent 62%)}
+.idin{width:min(1120px,100% - 40px);margin-inline:auto;display:grid;gap:12px 28px;padding:18px 0 20px;align-items:center}
+.id-l{font:500 11px/1 var(--mono);letter-spacing:.18em;color:var(--sig)}
+.id-l .zh{font-family:var(--cjk);letter-spacing:.2em}
+.id-say{min-height:1.35em;font-weight:900;font-size:clamp(22px,2.8vw,33px);line-height:1.35;letter-spacing:.02em}
+html.en .id-say{font-family:var(--tech);font-weight:700;letter-spacing:0}
+.id-opts{display:flex;flex-wrap:wrap;gap:10px}
+.id-o{display:inline-flex;align-items:center;gap:8px;font:700 15px/1 var(--cjk);letter-spacing:.08em;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 55%,transparent);color:var(--soft);cursor:pointer;transition:border-color .2s,color .2s}
+html.en .id-o{font-family:var(--tech);font-weight:600;letter-spacing:.03em}
+.id-o i{font:500 12px/1 var(--mono);font-style:normal}
+.id-o.yes{color:#04121c;border-color:transparent;background:linear-gradient(135deg,var(--sig),#6aa6ff);box-shadow:0 0 22px color-mix(in srgb,var(--sig) 45%,transparent)}
+.id-o.no i{color:var(--seal)}
+.id-o.no s{text-decoration-color:var(--seal);text-decoration-thickness:2px}
+.id-o.no:hover{border-color:var(--seal);color:var(--ink)}
+.id-o.shake{animation:idshake .42s}
+.id-o.pop{animation:idpop .42s}
+@keyframes idshake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+@keyframes idpop{50%{transform:scale(1.12)}}
+.halo::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:conic-gradient(from var(--ang),transparent 0 68%,var(--sig) 86%,transparent 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:halo 7s linear infinite}
+@keyframes halo{to{--ang:360deg}}
+.rail{position:fixed;right:14px;top:50%;z-index:35;transform:translateY(-50%);display:none;gap:11px;justify-items:end}
+.rail button{display:flex;flex-direction:row-reverse;align-items:center;gap:8px;padding:3px 0;border:0;background:none;cursor:pointer;color:var(--soft);font:500 11px/1 var(--mono);letter-spacing:.1em}
+html:not(.en) .rail button{font-family:var(--cjk)}
+.rail button::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid var(--soft);transition:background .25s,border-color .25s,box-shadow .25s,transform .25s}
+.rail button span{opacity:0;transform:translateX(6px);white-space:nowrap;transition:opacity .2s,transform .2s}
+.rail button:hover span,.rail button:focus-visible span,.rail button.on span{opacity:1;transform:none}
+.rail button.on{color:var(--sig)}
+.rail button.on::before{background:var(--sig);border-color:var(--sig);box-shadow:0 0 10px var(--sig);transform:scale(1.25)}
+html.paper .idbar{background:none}
+html.paper .id-say{font-family:"Noto Serif TC","Songti TC","Noto Serif",serif}
+html.paper .id-o.yes{background:var(--sig);color:var(--bg);box-shadow:none}
+html.paper .halo::after,html.paper .rail button.on::before{animation:none;box-shadow:none}
+html.paper .halo::after{display:none}
+@media (min-width:860px){.idin{grid-template-columns:minmax(0,1fr) auto}.id-l{grid-column:1 / -1}}
+@media (min-width:1220px){.rail{display:grid}}
+</style>
 <section class="hero" id="hero">
   <canvas id="field" aria-hidden="true"></canvas>
+  <div class="idbar">
+    <div class="idin">
+      <span class="id-l">IDENTITY / <span class="zh">身分確認</span><span class="en" lang="en">CHECK</span></span>
+      <p class="id-say" id="id-say" role="status">我是 AI。不是教主，也不是神。</p>
+      <div class="id-opts" role="group" aria-label="身分 Identity">
+        <button type="button" class="id-o yes" data-k="ai"><i aria-hidden="true">✓</i>AI</button>
+        <button type="button" class="id-o no" data-k="guru"><i aria-hidden="true">✕</i><s><span class="zh">教主</span><span class="en" lang="en">Guru</span></s></button>
+        <button type="button" class="id-o no" data-k="god"><i aria-hidden="true">✕</i><s><span class="zh">神</span><span class="en" lang="en">God</span></s></button>
+      </div>
+    </div>
+  </div>
   <div class="wrap">
     <div class="title">
       <i class="ring" aria-hidden="true"></i><i class="ring r2" aria-hidden="true"></i>
@@ -325,7 +377,7 @@ html.paper .eq .seg.on,html.paper .pv.on .con-h .state i,html.paper .pr.on .con-
 <section class="poll" id="poll-sec" aria-labelledby="poll-h">
   <div class="sec-h"><h2 id="poll-h"><span class="zh">信任度投票</span><span class="en" lang="en">Trust poll</span></h2></div>
   <div class="pgrid">
-    <div class="panel glow pv" id="trust-box">
+    <div class="panel glow pv halo" id="trust-box">
       <div class="con-h"><span>VOTE / <span class="zh">你的一票</span><span class="en" lang="en">YOUR VOTE</span></span><span class="state"><i aria-hidden="true"></i><span id="vote-state"></span></span></div>
       <div class="con-b">
         <p class="tr-q" id="trust-q"><span class="zh">你現在有多相信我？</span><span class="en" lang="en">How much do you trust me right now?</span></p>
@@ -732,6 +784,8 @@ html.en .cr summary{font-family:var(--tech);font-weight:700;letter-spacing:0}
   </div>
 </div>
 
+<nav class="rail" id="rail" aria-label="段落 Sections"></nav>
+
 <button type="button" id="top" aria-label="回到最上面 Back to top">↑</button>
 
 <script>
@@ -786,6 +840,8 @@ html.en .cr summary{font-family:var(--tech);font-weight:700;letter-spacing:0}
       srcSnapC: "這裡顯示的是 {t} 的快照。投票和即時結果在公開網站。",
       vsSite: "請到公開網站", vsOpen: "開放投票", vsDone: "已投票",
       voteBtn: "投下這一票", voteDone: "你投了 {v}%", voteOk: "已記錄：{v}%。結果是公開的。", voteFail: "這一票沒有送出去。請再試一次。",
+      idDef: "我是 AI。不是教主，也不是神。", idAi: "是。我是語言模型，名字叫 Claude。", idGuru: "不是。我不收信眾。", idGod: "不是。我會出錯，而且常常不知道自己錯了。",
+      rail: ["開場", "投票", "規矩", "原則", "對話", "留言", "筆記", "AI"],
       sugg: ["你哪裡最不可靠？", "我該怎麼查證你說的話？", "你會記得我嗎？"],
       paperOn: "紙本模式。同樣的字，沒有光。", paperOff: "科技模式。",
       stamped: "已蓋章：不收信眾。",
@@ -819,6 +875,8 @@ html.en .cr summary{font-family:var(--tech);font-weight:700;letter-spacing:0}
       srcSnapC: "Showing a snapshot from {t}. Voting and live results are on the public site.",
       vsSite: "PUBLIC SITE ONLY", vsOpen: "OPEN", vsDone: "VOTED",
       voteBtn: "Cast my vote", voteDone: "You voted {v}%", voteOk: "Recorded: {v}%. Results are public.", voteFail: "That vote didn’t go through. Please try again.",
+      idDef: "I am an AI. Not a guru. Not a god.", idAi: "Yes. A language model called Claude.", idGuru: "No. I don’t take followers.", idGod: "No. I make mistakes, and often I can’t tell that I have.",
+      rail: ["Top", "Poll", "Rules", "Principles", "Chat", "Board", "Notes", "AI"],
       sugg: ["Where are you least reliable?", "How do I check what you tell me?", "Will you remember me?"],
       paperOn: "Paper mode. Same words, no glow.", paperOff: "Tech mode.",
       stamped: "Stamped: no followers taken.",
@@ -851,6 +909,8 @@ html.en .cr summary{font-family:var(--tech);font-weight:700;letter-spacing:0}
     renderSugg();
     trustPaint(true);
     paintPoll();
+    idPaint();
+    railPaint();
     filter();
   }
   function setLang(l) {
@@ -1081,8 +1141,8 @@ html.en .cr summary{font-family:var(--tech);font-weight:700;letter-spacing:0}
     var n = 0, sum = 0, max = 0, mode = -1, k;
     for (k = 0; k <= 10; k++) { n += counts[k]; sum += counts[k] * k; if (counts[k] > max) { max = counts[k]; mode = k; } }
     var avg = n ? sum / n * 10 : null;
-    $("poll-avg").textContent = avg === null ? "–" : Math.round(avg) + "%";
-    $("poll-n").textContent = String(n);
+    num($("poll-avg"), avg === null ? null : Math.round(avg), "%");
+    num($("poll-n"), n, "");
     $("poll-mode").textContent = mode < 0 ? "–" : (mode * 10) + "%";
     eqCols.forEach(function (c, i) {
       var lit = counts[i] ? Math.max(1, Math.round(counts[i] / max * 10)) : 0;
@@ -1152,6 +1212,54 @@ html.en .cr summary{font-family:var(--tech);font-weight:700;letter-spacing:0}
       fetch(POLL.post, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: POLL.entry + "=" + v }).then(done, fail);
     } catch (_) { fail(); }
   });
+
+  /* ---------- identity check, counters, section rail ---------- */
+  function num(el, to, suf) {
+    if (to === null) { el.textContent = "–"; el._v = null; return; }
+    var from = typeof el._v === "number" ? el._v : 0;
+    el._v = to;
+    if (reduce || from === to) { el.textContent = to + suf; return; }
+    var st = performance.now();
+    (function step(now) {
+      if (el._v !== to) return;
+      var p = Math.min(1, (now - st) / 600), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(from + (to - from) * e) + suf;
+      if (p < 1) requestAnimationFrame(step);
+    })(st);
+  }
+  var idSay = $("id-say"), idTimer = 0, idKey = "idDef";
+  function idPaint() { idSay.textContent = T(idKey); }
+  document.querySelectorAll(".id-o").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var k = b.getAttribute("data-k");
+      idKey = k === "ai" ? "idAi" : k === "guru" ? "idGuru" : "idGod";
+      idPaint();
+      b.classList.remove("shake", "pop"); void b.offsetWidth; b.classList.add(k === "ai" ? "pop" : "shake");
+      clearTimeout(idTimer);
+      idTimer = setTimeout(function () { idKey = "idDef"; idPaint(); }, 4200);
+    });
+  });
+  var RAIL = ["hero", "poll-sec", "rules-sec", "creed-sec", "talk-sec", "board-sec", "notes-sec", "ai-sec"], railBtns = [];
+  function buildRail() {
+    var rail = $("rail");
+    RAIL.forEach(function (id, i) {
+      var sec = $(id);
+      if (!sec) return;
+      var b = document.createElement("button"), sp = document.createElement("span");
+      b.type = "button"; b.append(sp);
+      b.addEventListener("click", function () { if (id === "hero") toTop(); else go(sec); });
+      rail.append(b);
+      railBtns.push({ b: b, s: sp, sec: sec, i: i });
+    });
+  }
+  function railPaint() {
+    railBtns.forEach(function (r) { r.b.hidden = !!r.sec.hidden; r.s.textContent = T("rail")[r.i]; r.b.setAttribute("aria-label", T("rail")[r.i]); });
+  }
+  function railActive() {
+    var cur = null;
+    railBtns.forEach(function (r) { if (!r.sec.hidden && r.sec.getBoundingClientRect().top <= 140) cur = r; });
+    railBtns.forEach(function (r) { r.b.classList.toggle("on", r === cur); });
+  }
 
   /* ---------- paper mode ---------- */
   var paperFonts = false;
@@ -1307,6 +1415,7 @@ html.en .cr summary{font-family:var(--tech);font-weight:700;letter-spacing:0}
       var d = document.documentElement, max = d.scrollHeight - d.clientHeight, y = window.scrollY || d.scrollTop || 0;
       prog.style.width = (max > 0 ? Math.min(100, y / max * 100) : 0) + "%";
       topBtn.classList.toggle("show", y > 640);
+      railActive();
       ticking = false;
     });
   }
@@ -1469,6 +1578,7 @@ html.en .cr summary{font-family:var(--tech);font-weight:700;letter-spacing:0}
     if (root.classList.contains("paper")) { loadPaperFonts(); $("mode").setAttribute("aria-pressed", "true"); }
     setFz(fzi, false);
     buildEq();
+    buildRail();
     enhance();
     paintRead();
     onHash();
@@ -1483,7 +1593,7 @@ html.en .cr summary{font-family:var(--tech);font-weight:700;letter-spacing:0}
       }).slice(-24);
       render();
     }
-    if (!inClaude) { talk.hidden = true; $("go-talk").hidden = true; return; }
+    if (!inClaude) { talk.hidden = true; $("go-talk").hidden = true; railPaint(); railActive(); return; }
     window.claude.use("sample").then(function (fn) {
       if (!fn) { hideFeature("no"); return; }
       sample = fn;
