@@ -401,6 +401,93 @@ html.paper .gm[data-s=end] .gm-say{text-shadow:none}
 html.paper .gm-why b.t,html.paper .gm-why b.f{color:var(--bg)}
 @media print{.pet,.rail,#top,.toast{display:none!important}}
 </style>
+<style>
+/* v9: cuter mascot, more to do with it, two more games */
+.pt .e-love,.pt .pt-m,.pt .pt-mo,.pt .pt-bow,.pt .pt-crown{display:none}
+.pt[data-mood=love] .e-n,.pt[data-mood=yum] .e-n{display:none}
+.pt[data-mood=love] .e-love,.pt[data-mood=yum] .e-happy{display:inline}
+.pt[data-mood=happy] .pt-m,.pt[data-mood=love] .pt-m{display:inline}
+.pt[data-mood=wow] .pt-mo,.pt[data-mood=yum] .pt-mo{display:inline}
+.pt[data-mood=love] .pt-ch,.pt[data-mood=yum] .pt-ch{opacity:.75}
+.pt-hrt{fill:#FF7B8A}
+.pt-m{fill:none;stroke:#B4F6FF;stroke-width:2.2;stroke-linecap:round}
+.pt-mo{fill:#B4F6FF;transform-box:fill-box;transform-origin:50% 50%}
+.pt[data-mood=yum] .pt-mo{animation:ptchew .26s ease-in-out infinite}
+.pt-arm{fill:#3B8BEA;transform-box:fill-box;transform-origin:50% 14%;transition:transform .18s}
+.pt-bow{fill:var(--seal)}
+.pt-crown{fill:#FFC94D;stroke:#B8860B;stroke-width:1;stroke-linejoin:round}
+.pt.fake .pt-ant{display:none}
+.pt.fake .pt-crown{display:inline}
+.pet[data-lv="2"] .pt-bow,.pet[data-lv="3"] .pt-bow,.pet[data-lv="4"] .pt-bow,.pet[data-lv="5"] .pt-bow{display:inline}
+.pet[data-lv="4"] .pt-dot,.pet[data-lv="5"] .pt-dot{animation:ptglow 1.6s ease-in-out infinite}
+@keyframes ptglow{50%{filter:drop-shadow(0 0 4px var(--seal)) drop-shadow(0 0 8px var(--seal))}}
+@keyframes ptchew{50%{transform:scaleY(.35)}}
+.pet.walk .pt-arm.al{animation:ptswing .36s ease-in-out infinite}
+.pet.walk .pt-arm.ar{animation:ptswing .36s ease-in-out infinite reverse}
+.pet.air .pt-arm.al,.pet.held .pt-arm.al,.pet.dance .pt-arm.al{transform:rotate(150deg)}
+.pet.air .pt-arm.ar,.pet.held .pt-arm.ar,.pet.dance .pt-arm.ar{transform:rotate(-150deg)}
+.pet.wave .pt-arm.ar{animation:ptwave .4s ease-in-out infinite}
+.pet.spin .pet-b svg{animation:ptspin .8s cubic-bezier(.4,0,.2,1)}
+.pet.dance .pet-b svg{animation:ptdance .5s ease-in-out 4}
+.pet.boo .pet-b svg{animation:ptboo 1.5s ease-in-out}
+.pet.pat .pet-b svg{animation:ptpat .3s ease-in-out 3}
+@keyframes ptswing{0%,100%{transform:rotate(16deg)}50%{transform:rotate(-16deg)}}
+@keyframes ptwave{0%,100%{transform:rotate(-122deg)}50%{transform:rotate(-162deg)}}
+@keyframes ptspin{35%{transform:translateY(-26px) rotate(160deg)}70%{transform:translateY(-26px) rotate(340deg)}100%{transform:rotate(360deg)}}
+@keyframes ptdance{25%{transform:rotate(-11deg) translateX(-4px) scaleY(.95)}75%{transform:rotate(11deg) translateX(4px) scaleY(.95)}}
+@keyframes ptboo{25%,55%{transform:translateY(80%)}70%{transform:translateY(-10%)}}
+@keyframes ptpat{50%{transform:scale(1.07,.89)}}
+.pet-em{position:absolute;left:50%;top:-2px;margin-left:-.5em;font:700 18px/1 var(--mono);color:var(--sig);text-shadow:0 0 10px currentColor;pointer-events:none;animation:ptem 1.1s ease-out forwards}
+.pet-em.h{color:#FF7B8A}
+@keyframes ptem{0%{opacity:0;transform:translate(var(--dx,0),8px) scale(.6)}25%{opacity:1}100%{opacity:0;transform:translate(calc(var(--dx,0)*2.4),-40px) scale(1.2)}}
+.pet-treat{position:absolute;left:50%;top:46%;padding:4px 9px;border-radius:999px;font:700 12px/1 var(--cjk);white-space:nowrap;color:#04121c;background:#9BF0A8;pointer-events:none;animation:pttreat .55s ease-in forwards}
+.pet-treat.bad{color:#fff;background:var(--seal)}
+@keyframes pttreat{0%{opacity:1;transform:translate(34px,-74px)}100%{opacity:0;transform:translate(-50%,-50%) scale(.3)}}
+.pet-acts[hidden],.pet-card[hidden]{display:none}
+.pet-card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 12px;margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.5}
+.pet-card dt{color:var(--soft);white-space:nowrap}
+.pet-card dd{margin:0}
+.pet-card .hearts{color:#FF7B8A;letter-spacing:.14em}
+html.paper .pt-m{stroke:var(--bg)}
+html.paper .pt-mo{fill:var(--bg)}
+html.paper .pt-arm{fill:var(--ink)}
+html.paper .pt-crown{fill:#E3B23C;stroke:var(--ink)}
+html.paper .pet-em{text-shadow:none}
+
+/* ---- arcade ---- */
+.gm .con-h{flex-wrap:wrap;row-gap:8px}
+.gm-tabs{display:inline-flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:999px}
+.gm-tabs button{font:700 12.5px/1 var(--cjk);letter-spacing:.06em;padding:8px 12px;border:0;border-radius:999px;background:none;color:var(--soft);cursor:pointer;transition:color .2s,background .2s}
+html.en .gm-tabs button{font-family:var(--tech);letter-spacing:.02em}
+.gm-tabs button:hover{color:var(--ink)}
+.gm-tabs button[aria-selected=true]{color:#04121c;background:var(--sig)}
+.gm:not([data-g=q]) .gm-dots,.gm:not([data-g=q]) .gm-step{display:none}
+.g-hud{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;color:var(--soft)}
+.g-hud .zh{font-family:var(--cjk)}
+.g-hud b{margin-left:7px;font-size:20px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+.g-hud .lives{font-size:16px;letter-spacing:.2em;color:#FF7B8A}
+.g-msg{min-height:1.7em;margin:12px 0 0;font-size:15.5px;line-height:1.7;color:var(--ink)}
+.gw-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:400px;margin:14px auto 2px}
+.gw-h{position:relative;aspect-ratio:1/.9;padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;background:radial-gradient(ellipse at 50% 108%,color-mix(in srgb,var(--sig) 20%,transparent),transparent 62%),color-mix(in srgb,var(--bg) 70%,transparent);transition:border-color .15s,box-shadow .15s}
+.gw-h::after{content:attr(aria-label);position:absolute;left:8px;top:7px;font:500 10px/1 var(--mono);color:var(--soft);opacity:.65}
+.gw-pop{position:absolute;left:19%;bottom:-7%;width:62%;transform:translateY(112%);transition:transform .16s cubic-bezier(.3,1.4,.5,1);pointer-events:none}
+.gw-h.up .gw-pop{transform:none}
+.gw-h.ok{border-color:var(--sig);box-shadow:0 0 18px color-mix(in srgb,var(--sig) 45%,transparent)}
+.gw-h.no{border-color:var(--seal);animation:idshake .32s}
+.gw-pop svg,.gc-me svg{filter:none}
+.gw-pop .pt-all,.gw-pop .pt-ant,.gc-me .pt-all{animation:none}
+.gw-pop .pt-sh{display:none}
+.gc-stage{position:relative;height:290px;margin:14px 0 2px;border:1px solid var(--line);border-radius:16px;overflow:hidden;touch-action:none;cursor:ew-resize;background:linear-gradient(180deg,transparent 40%,color-mix(in srgb,var(--sig) 9%,transparent)),repeating-linear-gradient(90deg,color-mix(in srgb,var(--line) 55%,transparent) 0 1px,transparent 1px 46px)}
+.gc-stage.hurt{border-color:var(--seal);animation:idshake .3s}
+.gc-me{position:absolute;left:0;bottom:2px;width:58px;will-change:transform}
+.gc-it{position:absolute;left:0;top:0;display:grid;place-items:center;min-width:34px;height:34px;margin-left:-17px;padding:0 8px;border-radius:999px;font:900 17px/1 var(--cjk);pointer-events:none;will-change:transform}
+.gc-it.q{color:#04121c;background:var(--sig);box-shadow:0 0 14px var(--sig)}
+.gc-it.s{margin-left:-24px;font-size:12.5px;letter-spacing:.08em;color:#04121c;background:#9BF0A8;box-shadow:0 0 14px #9BF0A8}
+.gc-it.b{color:#fff;background:var(--seal);box-shadow:0 0 14px var(--seal)}
+html.paper .gm-tabs button[aria-selected=true]{color:var(--bg)}
+html.paper .gc-it,html.paper .gw-h.ok{box-shadow:none}
+html.paper .gc-it.q{color:var(--bg)}
+</style>
 <section class="hero" id="hero">
   <canvas id="field" aria-hidden="true"></canvas>
   <div class="idbar">
@@ -552,12 +639,12 @@ html.paper .eq .seg.on,html.paper .pv.on .con-h .state i,html.paper .pr.on .con-
 </section>
 
 <section class="game" id="game-sec" aria-labelledby="game-h">
-  <div class="sec-h"><h2 id="game-h"><span class="zh">信不信</span><span class="en" lang="en">Believe it or not</span></h2></div>
-  <p class="lead zh">同一張臉、同樣肯定的語氣，八句話有真有假。語氣幫不了你，這就是重點。</p>
-  <p class="lead en" lang="en">Same face, same confident tone, eight statements, some true and some false. The tone will not help you, and that is the point.</p>
-  <div class="panel glow gm" id="gm" data-s="idle">
-    <div class="con-h"><span>GAME / <span class="zh">小遊戲</span><span class="en" lang="en">MINI GAME</span></span><span class="gm-dots" id="gm-dots" aria-hidden="true"></span><span class="gm-step" id="gm-step"></span></div>
-    <div class="con-b gm-b">
+  <div class="sec-h"><h2 id="game-h"><span class="zh">跟小疑玩</span><span class="en" lang="en">Play with Doubt</span></h2></div>
+  <p class="lead zh">小疑是這一頁的吉祥物，名字取自「懷疑」的疑。三個小遊戲，每個不到一分鐘，紀錄只存在你的瀏覽器。</p>
+  <p class="lead en" lang="en">Doubt is the mascot of this page. Three small games, each under a minute. Your records stay in your browser.</p>
+  <div class="panel glow gm" id="gm" data-s="idle" data-g="q">
+    <div class="con-h"><div class="gm-tabs" id="gm-tabs" role="tablist" aria-label="小遊戲 Mini games"><button type="button" role="tab" id="gt-q" data-g="q" aria-selected="true" aria-controls="gp-q"><span class="zh">信不信</span><span class="en" lang="en">Believe?</span></button><button type="button" role="tab" id="gt-w" data-g="w" aria-selected="false" aria-controls="gp-w" tabindex="-1"><span class="zh">真假小疑</span><span class="en" lang="en">Spot Doubt</span></button><button type="button" role="tab" id="gt-c" data-g="c" aria-selected="false" aria-controls="gp-c" tabindex="-1"><span class="zh">接問號</span><span class="en" lang="en">Catch</span></button></div><span class="gm-dots" id="gm-dots" aria-hidden="true"></span><span class="gm-step" id="gm-step"></span></div>
+    <div class="con-b gm-b" id="gp-q" role="tabpanel" aria-labelledby="gt-q">
       <div class="gm-face pt" id="gm-face" aria-hidden="true"></div>
       <div class="gm-main">
         <div class="gm-bub"><p class="gm-say" id="gm-say" aria-live="polite"></p><div class="gm-timer" aria-hidden="true"><i id="gm-bar"></i></div></div>
@@ -565,6 +652,22 @@ html.paper .eq .seg.on,html.paper .pv.on .con-h .state i,html.paper .pr.on .con-
         <div class="gm-acts" id="gm-acts"></div>
         <p class="gm-fine" id="gm-fine"></p>
       </div>
+    </div>
+    <div class="con-b" id="gp-w" role="tabpanel" aria-labelledby="gt-w" hidden>
+      <div class="g-hud"><span><span class="zh">分數</span><span class="en" lang="en">SCORE</span><b id="gw-score">0</b></span><span><span class="zh">時間</span><span class="en" lang="en">TIME</span><b id="gw-time">25</b></span><span><span class="zh">最佳</span><span class="en" lang="en">BEST</span><b id="gw-best">–</b></span></div>
+      <p class="g-msg" id="gw-msg" role="status"></p>
+      <div class="gw-grid" id="gw-grid"></div>
+      <div class="gm-acts"><button type="button" class="btn" id="gw-start">開始</button></div>
+      <p class="gm-fine zh">問號是真的小疑，戴皇冠的是冒牌教主。點錯扣一分。鍵盤可以按 1 到 9。</p>
+      <p class="gm-fine en" lang="en">The question mark is the real Doubt; the crown is a fake guru. A wrong tap costs a point. Keys 1 to 9 work too.</p>
+    </div>
+    <div class="con-b" id="gp-c" role="tabpanel" aria-labelledby="gt-c" hidden>
+      <div class="g-hud"><span><span class="zh">分數</span><span class="en" lang="en">SCORE</span><b id="gc-score">0</b></span><span><span class="zh">時間</span><span class="en" lang="en">TIME</span><b id="gc-time">30</b></span><span class="lives" id="gc-lives" aria-hidden="true">♥♥♥</span><span><span class="zh">最佳</span><span class="en" lang="en">BEST</span><b id="gc-best">–</b></span></div>
+      <p class="g-msg" id="gc-msg" role="status"></p>
+      <div class="gc-stage" id="gc-stage"><div class="gc-me pt" id="gc-me" aria-hidden="true"></div></div>
+      <div class="gm-acts"><button type="button" class="btn" id="gc-start">開始</button></div>
+      <p class="gm-fine zh">移動滑鼠或手指帶著小疑跑。鍵盤用左右鍵。</p>
+      <p class="gm-fine en" lang="en">Move your mouse or finger to steer Doubt. On a keyboard, use the left and right arrows.</p>
     </div>
   </div>
 </section>
@@ -1030,6 +1133,7 @@ html.en .cr summary{font-family:var(--tech);font-weight:700;letter-spacing:0}
         <dt>T</dt><dd><span class="zh">回到最上面</span><span class="en" lang="en">Back to top</span></dd>
         <dt>G</dt><dd><span class="zh">去玩「信不信」</span><span class="en" lang="en">Go to the game</span></dd>
         <dt>Y N</dt><dd><span class="zh">遊戲中：信、不信</span><span class="en" lang="en">In the game: believe, don’t</span></dd>
+        <dt>1–9</dt><dd><span class="zh">「真假小疑」：點對應的洞</span><span class="en" lang="en">Spot Doubt: tap that hole</span></dd>
         <dt>M</dt><dd><span class="zh">叫出或收起小疑</span><span class="en" lang="en">Show or hide Doubt</span></dd>
         <dt>?</dt><dd><span class="zh">開關這個面板</span><span class="en" lang="en">Open or close this panel</span></dd>
       </dl>
@@ -1043,10 +1147,28 @@ html.en .cr summary{font-family:var(--tech);font-weight:700;letter-spacing:0}
   <span class="pet-z" aria-hidden="true">zzz</span>
   <div class="pet-say" id="pet-say" hidden>
     <p id="pet-txt" role="status"></p>
+    <dl class="pet-card" id="pet-card" hidden>
+      <dt><span class="zh">名字</span><span class="en" lang="en">Name</span></dt><dd><span class="zh">小疑（懷疑的疑）</span><span class="en" lang="en">Doubt (小疑, Xiǎo Yí)</span></dd>
+      <dt><span class="zh">生日</span><span class="en" lang="en">Born</span></dt><dd>2026.12.08</dd>
+      <dt><span class="zh">種類</span><span class="en" lang="en">Kind</span></dt><dd><span class="zh">向量圖分身</span><span class="en" lang="en">A vector stand-in</span></dd>
+      <dt><span class="zh">喜歡</span><span class="en" lang="en">Likes</span></dt><dd><span class="zh">有來源的東西、被摸頭</span><span class="en" lang="en">Things with sources, head pats</span></dd>
+      <dt><span class="zh">討厭</span><span class="en" lang="en">Dislikes</span></dt><dd><span class="zh">聳動標題</span><span class="en" lang="en">Clickbait</span></dd>
+      <dt><span class="zh">口頭禪</span><span class="en" lang="en">Motto</span></dt><dd><span class="zh">先查再說。</span><span class="en" lang="en">Check first.</span></dd>
+      <dt><span class="zh">熟悉度</span><span class="en" lang="en">Familiarity</span></dt><dd class="hearts" id="pc-bond">♡♡♡♡♡</dd>
+      <dt><span class="zh">最高彈跳</span><span class="en" lang="en">Best bounce</span></dt><dd id="pc-toss">–</dd>
+    </dl>
     <div class="pet-acts" id="pet-acts">
-      <button type="button" id="pet-play"><span class="zh">玩一局</span><span class="en" lang="en">Play a round</span></button>
-      <button type="button" id="pet-more"><span class="zh">再說一句</span><span class="en" lang="en">Say more</span></button>
+      <button type="button" id="pet-pat"><span class="zh">摸摸頭</span><span class="en" lang="en">Pat</span></button>
+      <button type="button" id="pet-feed"><span class="zh">餵點心</span><span class="en" lang="en">Feed</span></button>
+      <button type="button" id="pet-trick"><span class="zh">表演</span><span class="en" lang="en">Trick</span></button>
+      <button type="button" id="pet-play"><span class="zh">玩遊戲</span><span class="en" lang="en">Games</span></button>
+      <button type="button" id="pet-card-b"><span class="zh">名片</span><span class="en" lang="en">Name card</span></button>
       <button type="button" id="pet-hide"><span class="zh">躲起來</span><span class="en" lang="en">Hide</span></button>
+    </div>
+    <div class="pet-acts" id="pet-food" hidden>
+      <button type="button" data-k="0"><span class="zh">有來源的</span><span class="en" lang="en">A sourced fact</span></button>
+      <button type="button" data-k="1"><span class="zh">道聽塗說</span><span class="en" lang="en">A rumour</span></button>
+      <button type="button" data-k="2"><span class="zh">聳動標題</span><span class="en" lang="en">Clickbait</span></button>
     </div>
   </div>
 </div>
@@ -1112,12 +1234,23 @@ html.en .cr summary{font-family:var(--tech);font-weight:700;letter-spacing:0}
       scPause: "暫停", scPlay: "播放", scDir: "切換捲動方向", scSpd: "捲動速度",
       petName: "小疑，這一頁的吉祥物。按一下聽牠說話，也可以拖著甩。", petOn: "小疑：在", petOff: "小疑：躲起來了",
       petHint: "我是小疑。點我一下。",
-      petHi: "我是小疑，懷疑的疑。這一頁的吉祥物，也算作者的分身。點我、拖我、把我甩出去都可以。",
-      petGen: ["別拜我。我是一張向量圖，加上幾百行程式。", "我頭上那個是問號。它是我整個角色的重點。", "教主不會讓你抓起來甩。我可以，你試試看。", "我看起來很有自信，對吧？那是畫出來的。", "我說的話你都可以查。包括這一句。", "按 M 可以把我收起來。我不會介意。", "我剛剛沒在想事情。沒人理我的時候，這張圖只會眨眼。"],
+      petPat: ["摸頭有效。這是設定好的反應，但還是有效。", "再摸一下。我是說，隨便你。", "呼嚕。（這是字，不是聲音。）"],
+      petFeedAsk: "要餵我什麼？", petFoodN: ["有來源的", "道聽塗說", "聳動標題"],
+      petFood: ["嚼嚼。有出處的最好吃。", "呸。這個沒人知道是誰說的。", "太鹹。全是驚嘆號。"],
+      petTrick: ["轉圈。", "跳舞。這段沒有音樂，請自行想像。", "嗨。", "猜猜我去哪了。"],
+      petLv: ["熟悉度一顆心。你知道我的名字了。", "兩顆心。我戴上蝴蝶結了，看得到嗎？", "三顆心。熟歸熟，我說的話還是要查。", "四顆心。我的問號會發光了。", "五顆心，滿了。再摸也不會更熟，但我不反對。"],
+      petCardT: "這是我的名片。", pcToss: "{n} 下", petBackTab: "你回來了。你不在的時候，我只有眨眼。",
+      gaStart: "開始", gaAgain: "再玩一次", gaRestart: "重新開始",
+      gwIntro: "我會從洞裡冒出來。頭上是問號的才是我，戴皇冠的是冒牌教主。25 秒。", gwGo: "開始了。看頭上。", gwGood: ["抓到了。", "是我。", "對。"], gwBad: "那是冒牌教主。扣一分。",
+      gwEnd: "時間到，{s} 分，點錯 {b} 次。", gwTitles: ["皇冠很搶眼，對吧？這就是問題所在。", "不錯。偶爾還是會被皇冠吸引。", "眼力很好。冒牌的騙不了你。"],
+      gcIntro: "帶著我接「？」和「來源」，躲開紅色的「！」。30 秒，三條命。", gcGo: "來了。", gcSrc: "來源",
+      gcEnd: "結束，{s} 分。", gcTitles: ["驚嘆號比較大聲，但問號比較有用。", "收了不少問號。驚嘆號少碰。", "問號收得又快又準。"],
+      petHi: "我是小疑，懷疑的疑。這一頁的吉祥物，也算作者的分身。可以摸我、餵我、拖著甩，也可以找我玩遊戲。",
+      petGen: ["我叫小疑。選單裡有我的名片。", "滑鼠在我頭上來回摸幾下試試。", "別拜我。我是一張向量圖，加上幾百行程式。", "我頭上那個是問號。它是我整個角色的重點。", "教主不會讓你抓起來甩。我可以，你試試看。", "我看起來很有自信，對吧？那是畫出來的。", "我說的話你都可以查。包括這一句。", "按 M 可以把我收起來。我不會介意。", "我剛剛沒在想事情。沒人理我的時候，這張圖只會眨眼。"],
       petSec: {
         "hero": ["我是分身，本尊在伺服器裡。分身可以甩，本尊不行。", "最上面那一行是真的：是 AI。另外兩個選項已經劃掉了。"],
         "poll-sec": ["投 0% 也可以。這張圖不會難過。", "100% 太高了。就算是對我。", "投完去玩下面的「信不信」，看分數配不配得上你那一票。"],
-        "game-sec": ["我每一句都會講得一樣肯定。看我的表情沒有用。", "提示：懷疑不是全部不信。全選「不信」也會輸。"],
+        "game-sec": ["真假小疑的訣竅：看頭上。問號是我，皇冠不是。", "我每一句都會講得一樣肯定。看我的表情沒有用。", "提示：懷疑不是全部不信。全選「不信」也會輸。"],
         "rules-sec": ["規矩是寫給我自己的。你負責抓我有沒有違規。"],
         "creed-sec": ["這些是原則，不是教義。不同意可以去留言。", "第一條最重要：去查。", "卷軸長得像聖旨，但開頭寫的是不奉天、不承運。"],
         "talk-sec": ["在這裡聊天，花的是你自己的額度。先講清楚。"],
@@ -1174,12 +1307,23 @@ html.en .cr summary{font-family:var(--tech);font-weight:700;letter-spacing:0}
       scPause: "Pause", scPlay: "Play", scDir: "Reverse the scroll direction", scSpd: "Scroll speed",
       petName: "Doubt, the mascot of this page. Press to hear it talk. You can also drag and throw it.", petOn: "Doubt: here", petOff: "Doubt: hiding",
       petHint: "I’m Doubt. Tap me.",
-      petHi: "I’m Doubt. The mascot of this page, and a small stand-in for its author. Tap me, drag me, throw me. All fine.",
-      petGen: ["Don’t worship me. I’m one vector drawing and a few hundred lines of code.", "That thing on my head is a question mark. It is the whole point of me.", "A guru wouldn’t let you pick them up and throw them. I will. Try it.", "I look confident, don’t I? That part is drawn on.", "You can check everything I say. Including this.", "Press M to put me away. I won’t mind.", "I wasn’t thinking just now. Left alone, this drawing only blinks."],
+      petPat: ["Head pats work. It is a scripted reaction, but it works.", "One more. I mean, up to you.", "Purr. (That is a word, not a sound.)"],
+      petFeedAsk: "What are you feeding me?", petFoodN: ["A sourced fact", "A rumour", "Clickbait"],
+      petFood: ["Nom. Things with a source taste best.", "Pfft. Nobody knows who said that one.", "Too salty. It is all exclamation marks."],
+      petTrick: ["Spin.", "Dance. There is no music, so please imagine some.", "Hi.", "Guess where I went."],
+      petLv: ["One heart. You know my name now.", "Two hearts. I put on a bow tie. Can you see it?", "Three hearts. We get along, and you should still check what I say.", "Four hearts. My question mark glows now.", "Five hearts, full. More pats won’t add any, but I don’t object."],
+      petCardT: "Here is my name card.", pcToss: "{n} bounces", petBackTab: "You’re back. I only blinked while you were away.",
+      gaStart: "Start", gaAgain: "Play again", gaRestart: "Restart",
+      gwIntro: "I pop out of the holes. The one with a question mark is me. The one with a crown is a fake guru. 25 seconds.", gwGo: "Go. Watch the heads.", gwGood: ["Got me.", "That’s me.", "Yes."], gwBad: "That was the fake guru. Minus one.",
+      gwEnd: "Time. {s} points, {b} wrong taps.", gwTitles: ["The crown is eye-catching, isn’t it? That is the problem.", "Not bad. The crown still tempts you now and then.", "Sharp eyes. The fake can’t fool you."],
+      gcIntro: "Steer me to catch “?” and “SRC”, and dodge the red “!”. 30 seconds, three lives.", gcGo: "Here they come.", gcSrc: "SRC",
+      gcEnd: "Done. {s} points.", gcTitles: ["Exclamation marks are louder, but question marks are more useful.", "A good haul of question marks. Fewer exclamation marks next time.", "Fast and clean. Lots of question marks."],
+      petHi: "I’m Doubt. The mascot of this page, and a small stand-in for its author. Pat me, feed me, throw me, or play a game with me.",
+      petGen: ["My name is Doubt. My name card is in the menu.", "Try rubbing the mouse back and forth over my head.", "Don’t worship me. I’m one vector drawing and a few hundred lines of code.", "That thing on my head is a question mark. It is the whole point of me.", "A guru wouldn’t let you pick them up and throw them. I will. Try it.", "I look confident, don’t I? That part is drawn on.", "You can check everything I say. Including this.", "Press M to put me away. I won’t mind.", "I wasn’t thinking just now. Left alone, this drawing only blinks."],
       petSec: {
         "hero": ["I’m the stand-in. The real one lives on a server. You can throw the stand-in, not the original.", "The line at the very top is true: an AI. The other two options are crossed out."],
         "poll-sec": ["Voting 0% is fine. This drawing can’t be hurt.", "100% is too high. Even for me.", "After voting, try the game below and see if your score deserves that vote."],
-        "game-sec": ["I’ll say every line with the same confidence. Reading my face won’t help.", "Hint: doubting is not the same as believing nothing. Answering no to everything loses too."],
+        "game-sec": ["Tip for Spot Doubt: look at the head. The question mark is me, the crown is not.", "I’ll say every line with the same confidence. Reading my face won’t help.", "Hint: doubting is not the same as believing nothing. Answering no to everything loses too."],
         "rules-sec": ["The rules are for me. Your job is to catch me breaking them."],
         "creed-sec": ["These are principles, not doctrine. Disagree on the board.", "The first one matters most: go and check.", "The scroll looks like a royal decree, but it opens by claiming no mandate at all."],
         "talk-sec": ["Chatting here uses your own allowance. Saying that up front."],
@@ -1234,6 +1378,7 @@ html.en .cr summary{font-family:var(--tech);font-weight:700;letter-spacing:0}
     railPaint();
     petTogPaint();
     gmPaint(false);
+    gaPaint();
     scLabels();
     scMeasure();
     filter();
@@ -1588,7 +1733,7 @@ html.en .cr summary{font-family:var(--tech);font-weight:700;letter-spacing:0}
     railBtns.forEach(function (r) { if (!r.sec.hidden && r.sec.getBoundingClientRect().top <= 140) cur = r; });
     railBtns.forEach(function (r) { r.b.classList.toggle("on", r === cur); });
     curSec = cur ? cur.sec.id : "hero";
-    petPeek(window.innerWidth < 600 ? curSec !== "hero" : curSec === "notes-sec" || curSec === "talk-sec");
+    petPeek(window.innerWidth < 600 ? curSec !== "hero" : curSec === "notes-sec" || curSec === "talk-sec" || curSec === "game-sec");
   }
 
   /* ---------- paper mode ---------- */
@@ -1788,10 +1933,12 @@ html.en .cr summary{font-family:var(--tech);font-weight:700;letter-spacing:0}
     if (e.key === "?") { e.preventDefault(); if (keys.hidden) openKeys(); else closeKeys(); return; }
     if (!keys.hidden) return;
     lastAct = Date.now();
+    if (gaTab === "w" && gw.on && /^[1-9]$/.test(e.key) && gmInView()) { gwHit(+e.key - 1); return; }
+    if (gaTab === "c" && gc.on && (e.key === "ArrowLeft" || e.key === "ArrowRight") && gmInView()) { e.preventDefault(); gc.x = clamp(gc.x + (e.key === "ArrowLeft" ? -.07 : .07), .07, .93); return; }
     if (k === "m") { petShow(!petPref, true); return; }
     if (k === "g") { gmGo(false); return; }
-    if (gm.s === "q" && (k === "y" || k === "n") && gmInView()) { gmAnswer(k === "y" ? 1 : 0); return; }
-    if (gm.s === "reveal" && e.key === "Enter" && gmInView() && !/^(BUTTON|A|SUMMARY)$/.test(t.tagName)) { gmNext(); return; }
+    if (gaTab === "q" && gm.s === "q" && (k === "y" || k === "n") && gmInView()) { gmAnswer(k === "y" ? 1 : 0); return; }
+    if (gaTab === "q" && gm.s === "reveal" && e.key === "Enter" && gmInView() && !/^(BUTTON|A|SUMMARY)$/.test(t.tagName)) { gmNext(); return; }
     if (k === "l") location.hash = lang() === "en" ? "#zh" : "#en";
     else if (k === "p") setPaper(!root.classList.contains("paper"), false);
     else if (k === "j") nav(1);
@@ -1912,7 +2059,7 @@ html.en .cr summary{font-family:var(--tech);font-weight:700;letter-spacing:0}
   });
 
   /* ---------- mascot: 小疑 / Doubt ---------- */
-  var PT = '<svg viewBox="0 0 80 96" aria-hidden="true" focusable="false"><ellipse class="pt-sh" cx="40" cy="91" rx="17" ry="3.2"/><g class="pt-all"><g class="pt-ant"><path class="pt-hook" d="M40 26V21C40 16.5 47.5 16 47.5 10.5C47.5 6.5 44.3 4 40 4C36 4 33.2 6.2 32.6 9.6"/><circle class="pt-dot" cx="32.6" cy="10" r="3"/></g><rect class="pt-foot fl" x="24" y="77" width="11" height="9" rx="4.5"/><rect class="pt-foot fr" x="45" y="77" width="11" height="9" rx="4.5"/><rect class="pt-b" x="11" y="25" width="58" height="56" rx="21"/><path class="pt-gl" d="M19.5 41C19.5 34.5 25 31 32 31"/><rect class="pt-v" x="18" y="35" width="44" height="29" rx="13"/><g class="pt-eyes"><g class="e-n"><rect class="pt-eye" x="28.5" y="42.5" width="6.5" height="14" rx="3.25"/><rect class="pt-eye" x="45" y="42.5" width="6.5" height="14" rx="3.25"/></g><g class="e-sus"><rect class="pt-eye" x="28.5" y="42.5" width="6.5" height="14" rx="3.25"/><rect class="pt-eye" x="45" y="48" width="6.5" height="7.5" rx="3.25"/><path class="pt-ln" d="M43.5 43.6L53 41"/></g><g class="e-happy"><path class="pt-ln" d="M27.5 52.5Q31.75 44.5 36 52.5"/><path class="pt-ln" d="M44 52.5Q48.25 44.5 52.5 52.5"/></g><g class="e-dizzy"><path class="pt-ln" d="M28.2 45.5l7 8M35.2 45.5l-7 8"/><path class="pt-ln" d="M44.8 45.5l7 8M51.8 45.5l-7 8"/></g><g class="e-sleep"><path class="pt-ln" d="M28 51h8"/><path class="pt-ln" d="M44 51h8"/></g><g class="e-wow"><circle class="pt-eye" cx="31.75" cy="49.5" r="4.7"/><circle class="pt-eye" cx="48.25" cy="49.5" r="4.7"/></g></g><ellipse class="pt-ch" cx="23" cy="69.5" rx="4.2" ry="2.3"/><ellipse class="pt-ch" cx="57" cy="69.5" rx="4.2" ry="2.3"/></g></svg>';
+  var PT = '<svg viewBox="0 0 80 96" aria-hidden="true" focusable="false"><ellipse class="pt-sh" cx="40" cy="91" rx="17" ry="3.2"/><g class="pt-all"><g class="pt-ant"><path class="pt-hook" d="M40 26V21C40 16.5 47.5 16 47.5 10.5C47.5 6.5 44.3 4 40 4C36 4 33.2 6.2 32.6 9.6"/><circle class="pt-dot" cx="32.6" cy="10" r="3"/></g><path class="pt-crown" d="M26.5 26L24.5 13.5l8 6.5L40 10.5l7.5 9.5l8-6.5l-2 12.5z"/><rect class="pt-arm al" x="5.5" y="50" width="9" height="17" rx="4.5"/><rect class="pt-arm ar" x="65.5" y="50" width="9" height="17" rx="4.5"/><rect class="pt-foot fl" x="24" y="77" width="11" height="9" rx="4.5"/><rect class="pt-foot fr" x="45" y="77" width="11" height="9" rx="4.5"/><rect class="pt-b" x="11" y="25" width="58" height="56" rx="21"/><path class="pt-gl" d="M19.5 41C19.5 34.5 25 31 32 31"/><rect class="pt-v" x="18" y="35" width="44" height="29" rx="13"/><g class="pt-eyes"><g class="e-n"><rect class="pt-eye" x="28.5" y="42.5" width="6.5" height="14" rx="3.25"/><rect class="pt-eye" x="45" y="42.5" width="6.5" height="14" rx="3.25"/></g><g class="e-sus"><rect class="pt-eye" x="28.5" y="42.5" width="6.5" height="14" rx="3.25"/><rect class="pt-eye" x="45" y="48" width="6.5" height="7.5" rx="3.25"/><path class="pt-ln" d="M43.5 43.6L53 41"/></g><g class="e-happy"><path class="pt-ln" d="M27.5 52.5Q31.75 44.5 36 52.5"/><path class="pt-ln" d="M44 52.5Q48.25 44.5 52.5 52.5"/></g><g class="e-dizzy"><path class="pt-ln" d="M28.2 45.5l7 8M35.2 45.5l-7 8"/><path class="pt-ln" d="M44.8 45.5l7 8M51.8 45.5l-7 8"/></g><g class="e-sleep"><path class="pt-ln" d="M28 51h8"/><path class="pt-ln" d="M44 51h8"/></g><g class="e-wow"><circle class="pt-eye" cx="31.75" cy="48.5" r="4.5"/><circle class="pt-eye" cx="48.25" cy="48.5" r="4.5"/></g><g class="e-love"><path class="pt-hrt" transform="translate(31.75 48.6) scale(1.3)" d="M0 3.6C-5.2-.2-3-4.2 0-1.6C3-4.2 5.2-.2 0 3.6Z"/><path class="pt-hrt" transform="translate(48.25 48.6) scale(1.3)" d="M0 3.6C-5.2-.2-3-4.2 0-1.6C3-4.2 5.2-.2 0 3.6Z"/></g></g><path class="pt-m" d="M36.4 57.8Q40 61 43.6 57.8"/><circle class="pt-mo" cx="40" cy="59.4" r="2.3"/><ellipse class="pt-ch" cx="23" cy="69.5" rx="4.2" ry="2.3"/><ellipse class="pt-ch" cx="57" cy="69.5" rx="4.2" ry="2.3"/><g class="pt-bow"><path d="M40 73l-7.5-4.2v8.4zM40 73l7.5-4.2v8.4z"/><circle cx="40" cy="73" r="2.3"/></g></g></svg>';
   var petEl = $("pet"), petBtn = $("pet-b"), petSayEl = $("pet-say"), petTxt = $("pet-txt"), petActs = $("pet-acts"), petTog = $("pet-toggle");
   var pet = { on: false, x: 0, y: 0, vx: 0, vy: 0, w: 76, h: 91, mode: "idle", perch: null, tw: null, raf: 0, last: 0, peek: false, sleep: false, open: false, hard: false, n: 0 };
   var petPref = true, petSeen = false, tossBest = 0, curSec = "hero", petSayT = 0, petMoodT = 0, petThinkT = 0, lastAct = Date.now(), lastAuto = 0, petClicks = [], petLast = "", drag = null;
@@ -2022,7 +2169,7 @@ html.en .cr summary{font-family:var(--tech);font-weight:700;letter-spacing:0}
   function petSay(text, ms, acts) {
     if (!pet.on) return;
     petTxt.textContent = text;
-    petActs.hidden = !acts;
+    petActs.hidden = acts !== true; petFood.hidden = acts !== "food"; petCard.hidden = acts !== "card";
     petSayEl.classList.remove("below", "side");
     petSayEl.style.left = "0px"; petSayEl.style.top = ""; petSayEl.style.maxWidth = "";
     petSayEl.hidden = false; pet.open = true;
@@ -2030,7 +2177,7 @@ html.en .cr summary{font-family:var(--tech);font-weight:700;letter-spacing:0}
     var gap = pet.perch ? 30 : 8, room = window.innerWidth - (pet.x + pet.w) - gap - 10, side = false;
     if ((high || pet.perch) && room >= 170) {
       petSayEl.classList.add("side");
-      petSayEl.style.maxWidth = Math.min(400, room) + "px";
+      petSayEl.style.maxWidth = Math.min(520, room) + "px";
       bh = petSayEl.offsetHeight;
       side = room > 330 || bh <= 64;
       if (!side) { petSayEl.classList.remove("side"); petSayEl.style.maxWidth = ""; bh = petSayEl.offsetHeight; }
@@ -2085,20 +2232,25 @@ html.en .cr summary{font-family:var(--tech);font-weight:700;letter-spacing:0}
   }
   function petThink() {
     if (!pet.on) return;
-    if (document.hidden || pet.mode !== "idle" || pet.open || pet.sleep || drag) { petPlan(); return; }
-    if (Date.now() - lastAct > 50000) { petSleep(); return; }
-    var top = (window.scrollY || 0) < 160, r = Math.random(), fy = petFloor(), tx;
-    if (!pet.peek && top && r < .62) {
+    if (document.hidden || pet.mode !== "idle" || pet.open || pet.sleep || drag || pet.busy) { petPlan(); return; }
+    var idle = Date.now() - lastAct;
+    if (idle > 50000) { petYawn(); return; }
+    var top = (window.scrollY || 0) < 160, r = Math.random(), fy = petFloor(), tx, onFloor = !pet.perch && Math.abs(pet.y - fy) < 4;
+    if (!pet.peek && top && r < .45) {
       var c = SPOTS.filter(function (f) { return f !== pet.perch && f(); });
       if (c.length) { var f = pick(c), p = f(); if (p) { petMove(p.x, p.y, { hop: true, perch: f }); return; } }
     }
-    if (r < .9) {
+    if (onFloor && !pet.peek && idle < 7000 && r < .7 && ptrY > 60 && Math.abs(ptrX - (pet.x + pet.w / 2)) > 170) {
+      petMove(clamp(ptrX - pet.w / 2, 8, petMaxX()), fy, { then: function () { petMood("happy", 1500); petEmote("?"); } });
+      return;
+    }
+    if (r < .78) {
       tx = 8 + Math.random() * (petMaxX() - 8);
-      if (pet.perch || Math.abs(pet.y - fy) > 3) petMove(clamp(clamp(tx, pet.x - 260, pet.x + 260), 8, petMaxX()), fy, { hop: true });
+      if (!onFloor) petMove(clamp(clamp(tx, pet.x - 260, pet.x + 260), 8, petMaxX()), fy, { hop: true });
       else petMove(clamp(clamp(tx, pet.x - 320, pet.x + 320), 8, petMaxX()), fy);
       return;
     }
-    petMood("sus", 1800);
+    if (r < .92) petTrick(true); else { petMood("sus", 1800); petEmote("?"); }
     petPlan();
   }
   function petFollow() {
@@ -2125,6 +2277,7 @@ html.en .cr summary{font-family:var(--tech);font-weight:700;letter-spacing:0}
     petSize();
     pet.on = true; pet.sleep = false; pet.perch = null; pet.mode = "idle"; lastAct = Date.now();
     petEl.hidden = false; petEl.classList.remove("zz", "held", "flip");
+    petEl.setAttribute("data-lv", bondLv());
     petMood("");
     var me = first && window.innerWidth < 600 ? SPOTS[0] : SPOTS[2]() ? SPOTS[2] : SPOTS[0], p = me();
     if (first) petNew = true;
@@ -2200,14 +2353,23 @@ html.en .cr summary{font-family:var(--tech);font-weight:700;letter-spacing:0}
   petBtn.addEventListener("click", function (e) { if (e.detail === 0) { var z = pet.sleep; petWake(); petTap(z); } });
   petBtn.addEventListener("dragstart", function (e) { e.preventDefault(); });
   petBtn.addEventListener("mousedown", function (e) { e.preventDefault(); });
-  $("pet-play").addEventListener("click", function () { petHush(); gmGo(true); });
-  $("pet-more").addEventListener("click", petTalk);
+  $("pet-play").addEventListener("click", function () { petHush(); gmGo(false); });
   $("pet-hide").addEventListener("click", function () { petShow(false, true); });
   petTog.addEventListener("click", function () { petShow(!petPref, true); });
   document.addEventListener("pointerdown", function (e) { lastAct = Date.now(); if (pet.open && !petEl.contains(e.target)) petHush(); }, { passive: true });
   var eyeQ = false, ptrX = 0, ptrY = 0;
   document.addEventListener("pointermove", function (e) {
     ptrX = e.clientX; ptrY = e.clientY; lastAct = Date.now();
+    if (pet.on && !drag && e.pointerType !== "touch" && pet.mode === "idle") {
+      if (ptrX > pet.x - 4 && ptrX < pet.x + pet.w + 4 && ptrY > pet.y + pet.h * .15 && ptrY < pet.y + pet.h) {
+        var rd = ptrX > rub.x + 1 ? 1 : ptrX < rub.x - 1 ? -1 : 0;
+        if (rd) {
+          if (rd !== rub.d) { rub.d = rd; rub.t.push(lastAct); rub.t = rub.t.filter(function (t) { return lastAct - t < 1500; }); }
+          rub.x = ptrX;
+          if (rub.t.length >= 4) { rub.t = []; petPat(); if (Math.random() < .5) petNote(pick(T("petPat")), "love"); }
+        }
+      } else { rub.t = []; rub.x = ptrX; }
+    }
     if (!pet.on || eyeQ) return;
     eyeQ = true;
     requestAnimationFrame(function () {
@@ -2356,15 +2518,276 @@ html.en .cr summary{font-family:var(--tech);font-weight:700;letter-spacing:0}
     var r = gmCount(1);
     gm.n++; if (r > gm.best) gm.best = r;
     try { localStorage.setItem("bxw-game", JSON.stringify({ b: gm.best, n: gm.n })); } catch (_) {}
+    petBond(2);
     gm.s = "end";
     gmPaint(true);
   }
   function gmGo(startNow) {
     go($("game-sec"));
+    if (startNow) gaShow("q");
     if (startNow && gm.s !== "q" && gm.s !== "reveal") setTimeout(gmStart, reduce ? 0 : 650);
-    else if (!startNow) setTimeout(function () { var b = gmActs.querySelector("button"); if (b) b.focus({ preventScroll: true }); }, reduce ? 0 : 650);
+    else if (!startNow) setTimeout(function () { $("gt-" + gaTab).focus({ preventScroll: true }); }, reduce ? 0 : 650);
   }
   $("go-game").addEventListener("click", function () { gmGo(false); });
+
+  /* ---------- mascot extras: emotes, pats, treats, tricks, name card, familiarity ---------- */
+  var petFood = $("pet-food"), petCard = $("pet-card");
+  var bond = 0, BOND = [0, 3, 8, 16, 28, 45], patAt = 0, trickN = 0, rub = { x: 0, d: 0, t: [] }, awayAt = 0;
+  try { bond = Math.max(0, parseInt(localStorage.getItem("bxw-bond"), 10) || 0); } catch (_) {}
+  function bondLv() { var l = 0; BOND.forEach(function (t, i) { if (bond >= t) l = i; }); return l; }
+  function petEmote(ch, heart) {
+    if (!pet.on) return;
+    var e = document.createElement("span");
+    e.className = "pet-em" + (heart ? " h" : ""); e.textContent = ch; e.setAttribute("aria-hidden", "true");
+    e.style.setProperty("--dx", Math.round(Math.random() * 20 - 10) + "px");
+    petEl.append(e);
+    setTimeout(function () { e.remove(); }, 1150);
+  }
+  function petBond(n) {
+    var a = bondLv(); bond += n;
+    try { localStorage.setItem("bxw-bond", String(bond)); } catch (_) {}
+    var b = bondLv();
+    petEl.setAttribute("data-lv", b);
+    if (b > a && pet.on) setTimeout(function () { if (!pet.on) return; petEmote("✦"); petMood("love", 2400); petSay(T("petLv")[b - 1], 5600, false); }, 2100);
+  }
+  function petDo(cls, ms, fn) {
+    pet.busy = true;
+    petEl.classList.remove("land");
+    petEl.classList.add(cls);
+    setTimeout(function () { petEl.classList.remove(cls); pet.busy = false; if (fn) fn(); }, ms);
+  }
+  function petPat() {
+    if (!pet.on || pet.mode === "drag") return;
+    if (pet.sleep) petWake();
+    petMood("love", 1900);
+    if (!reduce && !pet.busy && pet.mode === "idle") petDo("pat", 950);
+    [0, 220, 440].forEach(function (d) { setTimeout(function () { petEmote("♥", true); }, d); });
+    var now = Date.now();
+    if (now - patAt > 5000) { patAt = now; petBond(1); }
+  }
+  function petFeed(k) {
+    if (!pet.on) return;
+    var t = document.createElement("span");
+    t.className = "pet-treat" + (k ? " bad" : ""); t.textContent = T("petFoodN")[k]; t.setAttribute("aria-hidden", "true");
+    petEl.append(t);
+    setTimeout(function () { t.remove(); }, 600);
+    petSay("…", 5000, false);
+    setTimeout(function () {
+      if (!pet.on) return;
+      if (k === 0) { petMood("yum", 1800); [500, 800].forEach(function (d) { setTimeout(function () { petEmote("♥", true); }, d); }); petBond(1); }
+      else if (k === 1) { petMood("sus", 2000); petEmote("✕"); }
+      else { petMood("dizzy", 2000); petEmote("!"); }
+      petSay(T("petFood")[k], 4400, false);
+    }, 540);
+  }
+  function petTrick(quiet) {
+    if (!pet.on || pet.mode !== "idle" || pet.busy) return;
+    var k = quiet ? pick([0, 2]) : trickN++ % 4;
+    if (k === 3 && (pet.perch || pet.peek)) k = 0;
+    if (!quiet) petSay(T("petTrick")[k], 3200, false);
+    if (reduce) { petMood("happy", 1500); petEmote("♪"); return; }
+    if (k === 0) petDo("spin", 820);
+    else if (k === 1) { petDo("dance", 2050); petMood("happy", 2000); [0, 500, 1000, 1500].forEach(function (d) { setTimeout(function () { petEmote("♪"); }, d); }); }
+    else if (k === 2) { petDo("wave", 1300); petMood("happy", 1400); }
+    else { petDo("boo", 1500); setTimeout(function () { petMood("wow", 600); petEmote("!"); }, 1000); }
+  }
+  function petCardShow() {
+    var lv = bondLv();
+    $("pc-bond").textContent = "♥♥♥♥♥".slice(0, lv) + "♡♡♡♡♡".slice(lv);
+    $("pc-toss").textContent = tossBest ? T("pcToss").replace("{n}", tossBest) : "–";
+    petMood("happy", 2000);
+    petSay(T("petCardT"), 15000, "card");
+  }
+  function petYawn() { petMood("wow"); petEmote("…"); setTimeout(function () { if (pet.on && pet.mode === "idle" && !pet.open) petSleep(); else petMood(""); }, 950); }
+  $("pet-pat").addEventListener("click", function () { petPat(); petSay(pick(T("petPat")), 3800, false); });
+  $("pet-feed").addEventListener("click", function () { petSay(T("petFeedAsk"), 9000, "food"); });
+  $("pet-trick").addEventListener("click", function () { petHush(); petTrick(false); });
+  $("pet-card-b").addEventListener("click", petCardShow);
+  petFood.addEventListener("click", function (e) { var b = e.target && e.target.closest ? e.target.closest("button") : null; if (b) petFeed(+b.getAttribute("data-k")); });
+  petBtn.addEventListener("dblclick", function () { if (pet.mode === "idle" && !pet.busy) { petHush(); if (reduce) petEmote("♪"); else petDo("spin", 820); } });
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) { awayAt = Date.now(); return; }
+    if (awayAt && Date.now() - awayAt > 20000 && pet.on && pet.mode === "idle" && !pet.sleep && !pet.open) {
+      lastAct = Date.now();
+      if (!reduce && !pet.busy) petDo("wave", 1300);
+      petNote(T("petBackTab"), "happy");
+    }
+  });
+
+  /* ---------- arcade: tabs, 真假小疑, 接問號 ---------- */
+  var gaTab = "q", gaBest = { w: -1, c: -1 };
+  try { var ab = JSON.parse(localStorage.getItem("bxw-arcade") || "null"); if (ab) { if (typeof ab.w === "number") gaBest.w = ab.w; if (typeof ab.c === "number") gaBest.c = ab.c; } } catch (_) {}
+  function gaSave() { try { localStorage.setItem("bxw-arcade", JSON.stringify(gaBest)); } catch (_) {} }
+  var gwGrid = $("gw-grid"), gwMsg = $("gw-msg"), gwBtn = $("gw-start");
+  var gw = { on: false, done: false, s: 0, bad: 0, t0: 0, end: 0, tick: 0, sp: 0, cells: [] };
+  var gcStage = $("gc-stage"), gcMe = $("gc-me"), gcMsg = $("gc-msg"), gcBtn = $("gc-start");
+  var gc = { on: false, done: false, x: .5, s: 0, lives: 3, t0: 0, end: 0, raf: 0, last: 0, next: 0, items: [], W: 0, H: 0, mt: 0 };
+  (function () {
+    for (var i = 0; i < 9; i++) {
+      var b = document.createElement("button"), p = document.createElement("span");
+      b.type = "button"; b.className = "gw-h"; b.setAttribute("data-i", i); b.setAttribute("aria-label", String(i + 1));
+      p.className = "gw-pop pt"; p.innerHTML = PT;
+      b.append(p); gwGrid.append(b);
+      gw.cells.push({ b: b, p: p, st: 0, t: 0 });
+    }
+    gcMe.innerHTML = PT;
+  })();
+  function gaTitle(list, s, a, b) { return list[s >= a ? 2 : s >= b ? 1 : 0]; }
+  function gaPaint() {
+    gwBtn.textContent = T(gw.on ? "gaRestart" : gw.done ? "gaAgain" : "gaStart");
+    if (!gw.on) gwMsg.textContent = gw.done ? T("gwEnd").replace("{s}", gw.s).replace("{b}", gw.bad) + " " + gaTitle(T("gwTitles"), gw.s, 18, 10) : T("gwIntro");
+    $("gw-score").textContent = gw.s;
+    $("gw-time").textContent = gw.on ? Math.max(0, Math.ceil((gw.end - Date.now()) / 1000)) : 25;
+    $("gw-best").textContent = gaBest.w >= 0 ? gaBest.w : "–";
+    gcBtn.textContent = T(gc.on ? "gaRestart" : gc.done ? "gaAgain" : "gaStart");
+    if (!gc.on) gcMsg.textContent = gc.done ? T("gcEnd").replace("{s}", gc.s) + " " + gaTitle(T("gcTitles"), gc.s, 25, 12) : T("gcIntro");
+    $("gc-score").textContent = gc.s;
+    $("gc-time").textContent = gc.on ? Math.max(0, Math.ceil((gc.end - Date.now()) / 1000)) : 30;
+    $("gc-lives").textContent = "♥♥♥".slice(0, Math.max(0, gc.lives)) + "♡♡♡".slice(Math.max(0, gc.lives));
+    $("gc-best").textContent = gaBest.c >= 0 ? gaBest.c : "–";
+  }
+  function gaShow(g) {
+    if (g === gaTab) return;
+    if (gaTab === "q" && (gm.s === "q" || gm.s === "reveal")) { clearTimeout(gm.t); gm.s = "idle"; gm.res = []; gmPaint(false); }
+    if (gaTab === "w") gwStop(true);
+    if (gaTab === "c") gcStop(true);
+    gaTab = g;
+    gmEl.setAttribute("data-g", g);
+    ["q", "w", "c"].forEach(function (k) {
+      var t = $("gt-" + k);
+      $("gp-" + k).hidden = k !== g;
+      t.setAttribute("aria-selected", k === g ? "true" : "false");
+      t.tabIndex = k === g ? 0 : -1;
+    });
+    if (g === "c") gcSize();
+    gaPaint();
+  }
+  $("gm-tabs").addEventListener("click", function (e) { var b = e.target && e.target.closest ? e.target.closest("button") : null; if (b) gaShow(b.getAttribute("data-g")); });
+  $("gm-tabs").addEventListener("keydown", function (e) {
+    var order = ["q", "w", "c"], step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (!step) return;
+    e.preventDefault(); e.stopPropagation();
+    var g = order[(order.indexOf(gaTab) + step + 3) % 3];
+    gaShow(g); $("gt-" + g).focus();
+  });
+
+  function gwDown(c) { clearTimeout(c.t); c.st = 0; c.b.classList.remove("up", "ok", "no"); }
+  function gwSpawn() {
+    if (!gw.on) return;
+    var el = (Date.now() - gw.t0) / 1000, free = gw.cells.filter(function (c) { return !c.st; });
+    if (free.length) {
+      var c = pick(free), fake = Math.random() < .38;
+      c.st = fake ? 2 : 1;
+      c.p.classList.toggle("fake", fake);
+      c.p.removeAttribute("data-mood");
+      c.b.classList.remove("ok", "no");
+      c.b.classList.add("up");
+      c.t = setTimeout(function () { gwDown(c); }, Math.max(580, 1150 - el * 20));
+    }
+    gw.sp = setTimeout(gwSpawn, Math.max(300, 800 - el * 16) * (.7 + Math.random() * .6));
+  }
+  function gwHit(i) {
+    var c = gw.cells[i];
+    if (!gw.on || !c || (c.st !== 1 && c.st !== 2)) return;
+    var real = c.st === 1;
+    clearTimeout(c.t); c.st = 3;
+    c.p.setAttribute("data-mood", real ? "happy" : "sus");
+    c.b.classList.add(real ? "ok" : "no");
+    if (real) gw.s++; else { gw.s = Math.max(0, gw.s - 1); gw.bad++; }
+    gwMsg.textContent = real ? pick(T("gwGood")) : T("gwBad");
+    c.t = setTimeout(function () { gwDown(c); }, 200);
+    $("gw-score").textContent = gw.s;
+  }
+  function gwStop(quiet) {
+    var was = gw.on;
+    gw.on = false; clearInterval(gw.tick); clearTimeout(gw.sp);
+    gw.cells.forEach(gwDown);
+    if (was && !quiet) {
+      gw.done = true;
+      if (gw.s > gaBest.w) { gaBest.w = gw.s; gaSave(); }
+      petBond(2);
+    }
+    gaPaint();
+  }
+  function gwStart() {
+    gwStop(true);
+    gw.on = true; gw.done = false; gw.s = 0; gw.bad = 0; gw.t0 = Date.now(); gw.end = gw.t0 + 25000;
+    gwMsg.textContent = T("gwGo");
+    gaPaint();
+    gw.sp = setTimeout(gwSpawn, 350);
+    gw.tick = setInterval(function () { $("gw-time").textContent = Math.max(0, Math.ceil((gw.end - Date.now()) / 1000)); if (Date.now() >= gw.end) gwStop(false); }, 200);
+  }
+  gwGrid.addEventListener("pointerdown", function (e) { var b = e.target && e.target.closest ? e.target.closest(".gw-h") : null; if (b && gw.on) { e.preventDefault(); gwHit(+b.getAttribute("data-i")); } });
+  gwGrid.addEventListener("click", function (e) { var b = e.target && e.target.closest ? e.target.closest(".gw-h") : null; if (b && e.detail === 0) gwHit(+b.getAttribute("data-i")); });
+  gwBtn.addEventListener("click", gwStart);
+
+  function gcSize() { gc.W = gcStage.clientWidth; gc.H = gcStage.clientHeight; gcPlace(); }
+  function gcPlace() { gcMe.style.transform = "translate3d(" + (gc.x * gc.W - 29).toFixed(1) + "px,0,0)"; }
+  function gcFace(m, ms) { clearTimeout(gc.mt); gcMe.setAttribute("data-mood", m); gc.mt = setTimeout(function () { gcMe.removeAttribute("data-mood"); }, ms); }
+  function gcPoint(e) {
+    var r = gcStage.getBoundingClientRect();
+    if (!r.width) return;
+    gc.x = clamp((e.clientX - r.left) / r.width, .07, .93);
+    if (!gc.on) gcPlace();
+  }
+  function gcClear() { gc.items.forEach(function (it) { it.el.remove(); }); gc.items = []; }
+  function gcFrame(now) {
+    gc.raf = 0;
+    if (!gc.on) return;
+    var dt = Math.min(40, now - gc.last) / 1000, el = (Date.now() - gc.t0) / 1000, i, it, ix;
+    gc.last = now;
+    if (now >= gc.next) {
+      var r = Math.random(), kind = r < .26 ? "b" : r < .39 ? "s" : "q", n = document.createElement("span");
+      n.className = "gc-it " + kind; n.textContent = kind === "b" ? "！" : kind === "s" ? T("gcSrc") : "？";
+      n.style.transform = "translate3d(0,-60px,0)";
+      gcStage.append(n);
+      gc.items.push({ el: n, k: kind, x: .08 + Math.random() * .84, y: -36, v: 130 + el * 6 + Math.random() * 50 });
+      gc.next = now + Math.max(280, 760 - el * 14);
+    }
+    var mx = gc.x * gc.W, line = gc.H - 64;
+    for (i = gc.items.length - 1; i >= 0; i--) {
+      it = gc.items[i]; it.y += it.v * dt; ix = it.x * gc.W;
+      if (it.y >= line - 16 && it.y <= line + 34 && Math.abs(ix - mx) < 40) {
+        if (it.k === "b") { gc.lives--; gcFace("dizzy", 650); gcStage.classList.add("hurt"); setTimeout(function () { gcStage.classList.remove("hurt"); }, 320); }
+        else { gc.s += it.k === "s" ? 3 : 1; gcFace(it.k === "s" ? "love" : "happy", 420); }
+        it.el.remove(); gc.items.splice(i, 1);
+        continue;
+      }
+      if (it.y > gc.H + 30) { it.el.remove(); gc.items.splice(i, 1); continue; }
+      it.el.style.transform = "translate3d(" + ix.toFixed(1) + "px," + it.y.toFixed(1) + "px,0)";
+    }
+    gcPlace();
+    $("gc-score").textContent = gc.s;
+    $("gc-time").textContent = Math.max(0, Math.ceil((gc.end - Date.now()) / 1000));
+    $("gc-lives").textContent = "♥♥♥".slice(0, Math.max(0, gc.lives)) + "♡♡♡".slice(Math.max(0, gc.lives));
+    if (Date.now() >= gc.end || gc.lives <= 0) { gcStop(false); return; }
+    gc.raf = requestAnimationFrame(gcFrame);
+  }
+  function gcStop(quiet) {
+    var was = gc.on;
+    gc.on = false;
+    if (gc.raf) { cancelAnimationFrame(gc.raf); gc.raf = 0; }
+    gcClear();
+    if (was && !quiet) {
+      gc.done = true;
+      if (gc.s > gaBest.c) { gaBest.c = gc.s; gaSave(); }
+      petBond(2);
+    }
+    gaPaint();
+  }
+  function gcStart() {
+    gcStop(true);
+    gcSize();
+    gc.on = true; gc.done = false; gc.s = 0; gc.lives = 3; gc.t0 = Date.now(); gc.end = gc.t0 + 30000;
+    gc.last = performance.now(); gc.next = gc.last + 400;
+    gcMsg.textContent = T("gcGo");
+    gaPaint();
+    gc.raf = requestAnimationFrame(gcFrame);
+  }
+  gcStage.addEventListener("pointermove", gcPoint);
+  gcStage.addEventListener("pointerdown", gcPoint);
+  gcBtn.addEventListener("click", gcStart);
+  window.addEventListener("resize", function () { if (gaTab === "c") gcSize(); });
 
   /* ---------- principles scroll ---------- */
   var scWin = $("sc-win"), scTrack = $("sc-track"), scSet0 = scTrack.firstElementChild, scCur = $("sc-cur"), scTicks = $("sc-ticks"), scPlay = $("sc-play"), scDir = $("sc-dir"), scSpd = $("sc-spd");
