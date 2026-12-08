@@ -616,6 +616,157 @@ html.paper .gc-it.q{color:var(--bg)}
 }
 html.paper .dk-top::before,html.paper .py-sign,html.paper .of-tok,html.paper .dk.me .dk-top{box-shadow:none}
 html.paper .of-pick button[aria-pressed=true],html.paper .of-acts .mini.go{color:var(--bg);background:var(--sig)}
+/* v11: after hours — café & bar */
+.lo-lead{margin-top:30px}
+.lo .con-h{flex-wrap:wrap;row-gap:6px}
+.dk.away .dk-top::before{opacity:.18;animation:none;box-shadow:none}
+.dk.away .dk-seat::after{content:attr(data-away);position:absolute;left:50%;bottom:10px;transform:translateX(-50%);padding:4px 7px;border-radius:999px;border:1px dashed color-mix(in srgb,var(--sig) 40%,var(--line));font:500 10px/1.2 var(--cjk);letter-spacing:.04em;white-space:nowrap;color:var(--soft)}
+html.en .dk.away .dk-seat::after{font-family:var(--mono);font-size:9.5px;letter-spacing:0}
+.lo-tabs{display:flex;gap:8px;padding:14px 18px 0}
+.lo-tabs button{--rc:#FFB866;flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:8px 10px;border-radius:11px;border:1px solid var(--line);background:none;color:var(--soft);font:700 14px/1 var(--cjk);letter-spacing:.06em;cursor:pointer;transition:border-color .2s,color .2s,background .2s,box-shadow .2s}
+.lo-tabs button+button{--rc:#FF7BD5}
+.lo-tabs svg{flex:none;width:17px;height:17px;color:var(--rc)}
+.lo-tabs b{min-width:19px;padding:3px 5px;border-radius:999px;font:700 11px/1 var(--mono);letter-spacing:0;color:#04121c;background:var(--rc)}
+.lo-tabs button[aria-selected=true]{color:var(--ink);border-color:var(--rc);background:color-mix(in srgb,var(--rc) 11%,transparent);box-shadow:0 0 16px color-mix(in srgb,var(--rc) 22%,transparent)}
+html.en .lo-tabs button{font-family:var(--tech);letter-spacing:.02em}
+.lo-rooms{display:grid;gap:14px;padding:12px 18px 2px}
+.lo-rooms[data-on="1"] .lo-room.bar,.lo-rooms[data-on="2"] .lo-room.cafe{display:none}
+.lo-room{--sw:min(100%,430px);--sl:calc((100% - var(--sw)) / 2);position:relative;height:232px;border-radius:14px;border:1px solid color-mix(in srgb,var(--rc) 42%,var(--line));transition:box-shadow .25s}
+.lo-room.cafe{--rc:#FFB866;--w1:#35231A;--w2:#1B120D;--fl:#2A1A10;--fu:#6B4A33}
+.lo-room.bar{--rc:#FF7BD5;--w1:#1E1542;--w2:#0C0920;--fl:#120C28;--fu:#3D2A66}
+.lo-bg{position:absolute;inset:0;border-radius:13px;overflow:hidden;background:linear-gradient(180deg,var(--w1),var(--w2) 80%)}
+.lo-bg::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;background:linear-gradient(180deg,color-mix(in srgb,var(--rc) 14%,var(--fl)),var(--fl));border-top:1px solid color-mix(in srgb,var(--rc) 26%,transparent)}
+.lo-win{position:absolute;right:16px;top:16px;width:78px;height:58px;border-radius:9px 9px 3px 3px;border:3px solid var(--fu);background:linear-gradient(180deg,#FFE2A8,#FFA862);box-shadow:0 0 34px rgba(255,184,102,.32)}
+.lo-win::before,.lo-win::after{content:"";position:absolute;background:var(--fu)}
+.lo-win::before{left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px}
+.lo-win::after{top:50%;left:0;right:0;height:3px;margin-top:-1.5px}
+.lo-win i{display:none;position:absolute;right:9px;top:7px;width:11px;height:11px;border-radius:50%;background:#FFF2C2;box-shadow:0 0 10px #FFF2C2}
+.lo.night .lo-win{background:linear-gradient(180deg,#1C2B63,#0E1535);box-shadow:none}
+.lo.night .lo-win i{display:block}
+.lo-lamp{position:absolute;top:0;width:2px;height:26px;background:color-mix(in srgb,var(--rc) 45%,#000)}
+.lo-lamp::before{content:"";position:absolute;left:50%;top:100%;width:26px;height:13px;margin-left:-13px;border-radius:13px 13px 3px 3px;background:var(--rc)}
+.lo-lamp::after{content:"";position:absolute;left:50%;top:calc(100% + 11px);width:140px;height:150px;margin-left:-70px;background:radial-gradient(70px 150px at 50% 0,color-mix(in srgb,var(--rc) 30%,transparent),transparent);animation:loglow 4.2s ease-in-out infinite}
+@keyframes loglow{50%{opacity:.68}}
+.lo-lamp.l1{left:44%}.lo-lamp.l2{left:66%}
+@media (max-width:899px){.lo-lamp.l1{display:none}.lo-lamp.l2{left:60%}}
+.lo-board{position:absolute;left:12px;top:13px;max-width:52%;padding:7px 10px 8px;border-radius:7px;border:2px solid var(--fu);background:#111C17;color:#E9F3E1;font:500 10.5px/1.5 var(--cjk);letter-spacing:.04em;transform:rotate(-1.5deg)}
+.lo-board b{display:block;font-weight:900;font-size:12.5px;letter-spacing:.08em;color:#FFB866}
+html.en .lo-board,html.en .lo-neon small{font-family:var(--mono);letter-spacing:0}
+html.en .lo-board b{font-family:var(--tech);letter-spacing:.04em}
+.lo-neon{position:absolute;left:14px;top:22px;padding:5px 12px 6px;border:2px solid var(--rc);border-radius:10px;font:900 15px/1.25 var(--cjk);letter-spacing:.16em;color:#fff;text-shadow:0 0 6px var(--rc),0 0 16px var(--rc);box-shadow:0 0 12px color-mix(in srgb,var(--rc) 55%,transparent),inset 0 0 10px color-mix(in srgb,var(--rc) 35%,transparent);animation:loneon 6s steps(1) infinite}
+html.en .lo-neon{font-family:var(--tech);letter-spacing:.08em}
+.lo-neon small{display:block;font:500 9.5px/1.5 var(--cjk);letter-spacing:.06em;color:color-mix(in srgb,var(--rc) 60%,#fff);text-shadow:none}
+@keyframes loneon{0%,46%,48%,51%,100%{opacity:1}47%{opacity:.5}50%{opacity:.7}}
+.lo-lights{position:absolute;left:0;right:0;top:0;height:14px;background:radial-gradient(circle at 50% 55%,#FFE9A8 0 2px,transparent 3px) 0 0/26px 14px repeat-x;opacity:.8}
+.lo-shelf{position:absolute;right:12px;top:24px;display:grid;gap:8px;width:112px}
+.lo-shelf span{display:flex;align-items:flex-end;justify-content:space-around;height:30px;border-bottom:3px solid var(--fu)}
+.lo-shelf i{position:relative;width:9px;height:var(--h,20px);border-radius:3px 3px 1px 1px;background:var(--c,#7DE3FF);opacity:.88;box-shadow:0 0 8px var(--c,#7DE3FF)}
+.lo-shelf i::before{content:"";position:absolute;left:50%;bottom:100%;width:3px;height:6px;margin-left:-1.5px;border-radius:1px 1px 0 0;background:inherit}
+.lo-fore{position:absolute;inset:0;z-index:2;border-radius:13px;overflow:hidden;pointer-events:none}
+.lo-ctr{position:absolute;left:0;bottom:0;width:calc(var(--sl) + (var(--sw) - 54px) * .02 + 84px);height:44px;border-radius:0 10px 0 0;background:linear-gradient(180deg,color-mix(in srgb,var(--rc) 55%,var(--fu)) 0 5px,var(--fu) 5px,color-mix(in srgb,var(--fu) 60%,#000))}
+.lo-mach{position:absolute;right:5px;bottom:100%;width:21px;height:20px;border-radius:4px 4px 1px 1px;background:linear-gradient(180deg,#D9DEE8,#8E97A8)}
+.lo-mach::before{content:"";position:absolute;left:4px;top:5px;width:6px;height:6px;border-radius:50%;background:var(--rc);box-shadow:0 0 6px var(--rc)}
+.lo-mach u{position:absolute;bottom:100%;left:5px;width:3px;height:12px;border-radius:3px;background:linear-gradient(0deg,rgba(255,255,255,.55),transparent);animation:losteam 2.6s ease-in-out infinite}
+.lo-mach u+u{left:13px;animation-delay:1.1s}
+@keyframes losteam{0%{opacity:0;transform:translateY(4px) scaleY(.6)}40%{opacity:.9}100%{opacity:0;transform:translateY(-10px) scaleY(1.2)}}
+.lo-tb{position:absolute;bottom:22px;width:calc((var(--sw) - 54px) * .2 + 66px);height:11px;border-radius:999px;background:linear-gradient(180deg,color-mix(in srgb,var(--rc) 50%,var(--fu)),var(--fu));box-shadow:0 2px 0 color-mix(in srgb,var(--fu) 55%,#000)}
+.lo-tb::before{content:"";position:absolute;left:50%;top:100%;width:8px;height:20px;margin-left:-4px;background:color-mix(in srgb,var(--fu) 70%,#000)}
+.lo-tb::after{content:"";position:absolute;left:50%;top:calc(100% + 18px);width:36px;height:4px;margin-left:-18px;border-radius:2px;background:color-mix(in srgb,var(--fu) 70%,#000)}
+.lo-barc{position:absolute;left:0;right:0;bottom:0;height:42px;background:linear-gradient(180deg,color-mix(in srgb,var(--rc) 60%,var(--fu)) 0 4px,var(--fu) 4px,color-mix(in srgb,var(--fu) 50%,#000));box-shadow:0 -1px 12px color-mix(in srgb,var(--rc) 30%,transparent)}
+.lo-barc::after{content:"";position:absolute;left:0;right:0;bottom:9px;height:2px;background:color-mix(in srgb,var(--rc) 40%,transparent)}
+.lo-seat{position:absolute;left:calc(var(--sl) + (var(--sw) - 54px) * var(--x,0));bottom:30px;width:54px;height:65px;border-radius:12px;-webkit-tap-highlight-color:transparent}
+.lo-seat.on{cursor:pointer}
+.lo-seat:focus-visible{outline:1.5px solid var(--rc);outline-offset:3px}
+.lo-nm{position:absolute;left:50%;bottom:-27px;z-index:3;transform:translateX(-50%);max-width:76px;padding:3px 6px;border-radius:999px;font:700 10.5px/1.2 var(--cjk);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink);background:color-mix(in srgb,var(--bg) 62%,transparent);opacity:0;transition:opacity .25s,background .2s,color .2s;pointer-events:none}
+.lo-cup{position:absolute;right:-6px;bottom:-5px;z-index:3;width:17px;height:16px;opacity:0;transition:opacity .25s;pointer-events:none}
+.lo-cup svg{display:block;width:100%;height:100%;overflow:visible}
+.lo-seat.on .lo-nm,.lo-seat.on .lo-cup{opacity:1}
+.lo-seat.host .lo-nm{color:var(--rc)}
+.lo-seat.sel .lo-nm{color:#04121c;background:var(--rc)}
+.lo-cup.pop{animation:locup .5s ease-out}
+@keyframes locup{40%{transform:translateY(-8px) scale(1.3)}}
+.res.lo-out{opacity:0;transform:translateY(8px) scale(.9);transition:opacity .28s,transform .28s}
+.res.lo-in{animation:loin .62s ease-out}
+@keyframes loin{from{opacity:0;transform:translateX(var(--lx,-44px))}}
+.lo .res-say{max-width:190px}
+.lo .of-bar{grid-template-columns:minmax(0,1fr);border-top:0;padding-top:12px;padding-bottom:4px}
+.lo-feed{display:grid;gap:5px;align-content:end;min-height:7.2em;margin:12px 18px 16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--ink) 3%,transparent);font-size:13px;line-height:1.55}
+.lo-feed p{display:flex;gap:7px;align-items:baseline;margin:0;color:var(--soft)}
+.lo-feed p:last-child{color:var(--ink);animation:respop .3s ease-out}
+.lo-feed .rm{flex:none;padding:2px 5px;border-radius:5px;font:700 10px/1.2 var(--cjk);color:#04121c;background:#FFB866}
+.lo-feed .rm.b{background:#FF7BD5}
+.lo-feed .who{flex:none;max-width:7.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;color:var(--ink)}
+.lo-feed .who i{display:inline-block;width:8px;height:8px;margin-right:4px;border-radius:50%}
+.lo-feed .tx{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.lo-card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;align-items:center;margin:12px 18px 0;padding:14px;border:1px solid color-mix(in srgb,var(--sig) 40%,var(--line));border-radius:12px;background:color-mix(in srgb,var(--sig) 5%,transparent);animation:respop .25s ease-out}
+.lo-card[hidden]{display:none}
+.lo-cpv{width:52px}
+.lo-cpv svg{filter:none}
+.lo-ch{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;font-weight:700;font-size:15.5px;line-height:1.4}
+.lo-ch small{font:500 12px/1.5 var(--cjk);color:var(--soft)}
+.lo-cx{align-self:start;margin-left:auto;width:30px;height:30px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--soft);font:500 15px/1 var(--mono);cursor:pointer}
+.lo-cx:hover{color:var(--sig);border-color:var(--sig)}
+.lo-cb{grid-column:1/-1;display:grid;gap:13px;margin-top:10px}
+.lo-cb h4{margin:0 0 6px;font:500 10.5px/1 var(--mono);letter-spacing:.12em;color:var(--sig)}
+.lo-cb h4 .zh,.lo-cb h4{font-family:var(--cjk)}
+.lo-cb .none{margin:0;font-size:12.5px;color:var(--soft)}
+.lo-ops{display:grid;gap:7px}
+.lo-op{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 10px;align-items:center;font-size:13px;line-height:1.45}
+.lo-op .st{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--soft);white-space:nowrap}
+.lo-pips{display:inline-flex;gap:3px}
+.lo-pips i{width:8px;height:8px;border-radius:50%;border:1px solid var(--line)}
+.lo-pips i.on{border-color:transparent;background:var(--sig);box-shadow:0 0 8px var(--sig)}
+.lo-pips.neg i.on{background:var(--seal);box-shadow:0 0 8px var(--seal)}
+.lo-op small{grid-column:1/-1;font-size:11px;color:var(--soft)}
+.lo-rel{display:flex;flex-wrap:wrap;gap:6px}
+.lo-rel span{padding:4px 9px;border-radius:999px;border:1px solid var(--line);font-size:12px;line-height:1.3}
+.lo-rel b{margin-left:5px;font-weight:400;letter-spacing:.1em;color:#FF7B8A}
+.lo-rel .bad b{color:var(--soft)}
+.lo-mem{display:grid;gap:4px;margin:0;padding:0;list-style:none;font-size:12.5px;line-height:1.5;color:var(--soft)}
+.lo-mem li{display:flex;gap:9px;align-items:baseline}
+.lo-mem b{flex:none;min-width:3.6em;font:500 10.5px/1.5 var(--cjk);color:var(--sig)}
+.lo-say{display:flex;gap:8px;margin:0}
+.lo-say input{flex:1 1 0;width:100%;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 72%,transparent);font:inherit;font-size:16px;color:inherit}
+.lo-say input:focus{outline:none;border-color:var(--sig);box-shadow:0 0 0 3px color-mix(in srgb,var(--sig) 18%,transparent)}
+.lo-say .mini{flex:none;padding:10px 16px;font-family:var(--cjk);font-size:13px;color:#04121c;border-color:transparent;background:linear-gradient(135deg,var(--sig),#6aa6ff)}
+.lo .of-info.care{color:var(--ink)}
+.lo-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:0 18px 16px}
+.lo-foot .of-fine{flex:1 1 260px;padding:0}
+.lo-foot .mini{font-family:var(--cjk);font-size:12px;color:var(--soft)}
+@media (max-width:899px){
+  .lo-neon{max-width:calc(100% - 146px)}
+  html.en .lo-neon{font-size:13px;letter-spacing:.05em}
+}
+@media (max-width:359px){
+  .lo-mach,.lo-lamp.l2{display:none}
+  .lo-ctr{width:calc(var(--sl) + 64px)}
+  .lo-shelf{width:84px}
+  .lo-shelf i:nth-child(n+5){display:none}
+  .lo-neon{max-width:calc(100% - 112px)}
+}
+@media (min-width:900px){
+  .lo-tabs{display:none}
+  .lo-rooms{grid-template-columns:1fr 1fr}
+  .lo-rooms[data-on] .lo-room.cafe,.lo-rooms[data-on] .lo-room.bar{display:block}
+  .lo-room{height:250px}
+  .lo-room.act{box-shadow:0 0 0 1px var(--rc),0 0 24px color-mix(in srgb,var(--rc) 22%,transparent)}
+  .lo-cb{grid-template-columns:1.25fr 1fr 1.25fr;gap:22px;align-items:start}
+}
+html.paper .lo-tabs button{--rc:#B8691E}
+html.paper .lo-tabs button+button{--rc:#A2349A}
+html.paper .lo-tabs b,html.paper .lo-seat.sel .lo-nm,html.paper .lo-feed .rm{color:#fff}
+html.paper .lo-tabs button[aria-selected=true],html.paper .lo-room.act{box-shadow:none}
+html.paper .lo-room.cafe{--rc:#B8691E;--w1:#F7ECDB;--w2:#EDDFC8;--fl:#DCC39E;--fu:#9C7450}
+html.paper .lo-room.bar{--rc:#A2349A;--w1:#EEE8F8;--w2:#E0D7F0;--fl:#C8BBE4;--fu:#6E5AA6}
+html.paper .lo-board{background:#2F4A3C}
+html.paper .lo-neon{color:var(--rc);text-shadow:none;box-shadow:none;animation:none}
+html.paper .lo-neon small{color:var(--rc)}
+html.paper .lo-win,html.paper .lo-shelf i,html.paper .lo-barc,html.paper .lo-pips i.on,html.paper .lo-mach::before{box-shadow:none}
+html.paper .lo-lamp::after{opacity:.5;animation:none}
+html.paper .lo-feed .rm{background:#B8691E}
+html.paper .lo-feed .rm.b{background:#A2349A}
+html.paper .lo-cup svg{filter:drop-shadow(0 0 .7px #4a3a2a) drop-shadow(0 1px 0 rgba(0,0,0,.22))}
+html.paper .lo-say .mini{color:var(--bg);background:var(--sig)}
 </style>
 <section class="town" id="town-sec" aria-labelledby="town-h">
   <div class="sec-h"><h2 id="town-h"><span class="zh">別信我有限公司</span><span class="en" lang="en">Don’t Believe Me, Ltd.</span></h2></div>
@@ -659,6 +810,43 @@ html.paper .of-pick button[aria-pressed=true],html.paper .of-acts .mini.go{color
     </div>
     <p class="of-fine zh">同事的台詞是預先寫好的句子，在你的瀏覽器裡依個性組合，不是即時的 AI 對話。疑幣和物品都是遊戲道具，沒有現實價值，也買不到。你的分身目前只存在你自己的瀏覽器裡，其他訪客看不到。</p>
     <p class="of-fine en" lang="en">The colleagues speak in pre-written lines that your browser combines by personality. It is not a live AI conversation. Doubt coins and items are game props with no real value and cannot be bought. For now your stand-in lives only in your own browser; other visitors cannot see it.</p>
+  </div>
+  <p class="lead lo-lead zh">下班後，同事會去咖啡廳和酒吧。那裡不開會、不背原則，只聊八卦。每個人有自己的個性和想法，會記得聽過的話，也會被彼此、被你說的話慢慢影響。</p>
+  <p class="lead lo-lead en" lang="en">After work the colleagues drift to the café and the bar. No meetings, no reciting. Just gossip. Each has a personality and views of their own, remembers what they heard, and is slowly swayed by the others and by what you say.</p>
+  <div class="panel lo" id="lo">
+    <div class="con-h"><span>AFTER HOURS / <span class="zh">下班後</span><span class="en" lang="en">LIVE</span></span><span class="of-hud" id="lo-hud"></span></div>
+    <div class="lo-tabs" role="tablist">
+      <button type="button" role="tab" id="lo-t1" aria-controls="lo-r1" aria-selected="true"><svg viewBox="0 0 20 18" aria-hidden="true"><path d="M3 6h11v5.5A4.5 4.5 0 0 1 9.5 16h-2A4.5 4.5 0 0 1 3 11.5z" fill="currentColor"/><path d="M14 7.5h1.6a2.2 2.2 0 0 1 0 4.4H14" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 4c-1-1.2 1-1.8 0-3M10.5 4c-1-1.2 1-1.8 0-3" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg><span></span><b>0</b></button>
+      <button type="button" role="tab" id="lo-t2" aria-controls="lo-r2" aria-selected="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2h16l-8 9.3z" fill="currentColor"/><path d="M10 11v6M6.6 17.6h6.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span></span><b>0</b></button>
+    </div>
+    <div class="lo-rooms" id="lo-rooms" data-on="1">
+      <div class="lo-room cafe" id="lo-r1" role="tabpanel" aria-labelledby="lo-t1">
+        <div class="lo-bg" aria-hidden="true"><span class="lo-win"><i></i></span><span class="lo-lamp l1"></span><span class="lo-lamp l2"></span></div>
+        <div class="lo-board" aria-hidden="true"><b class="zh">半信半疑咖啡</b><b class="en" lang="en">HALF &amp; HALF CAFÉ</b><span class="zh">今日：半信半疑拿鐵</span><span class="en" lang="en">Today: half-believed latte</span></div>
+        <div class="lo-seat host" style="--x:.02"></div>
+        <div class="lo-seat" style="--x:.34"></div><div class="lo-seat" style="--x:.54"></div><div class="lo-seat" style="--x:.78"></div><div class="lo-seat" style="--x:.98"></div>
+        <div class="lo-fore" aria-hidden="true"><span class="lo-ctr"><i class="lo-mach"><u></u><u></u></i></span><span class="lo-tb" style="left:calc(var(--sl) + (var(--sw) - 54px) * .34 - 6px)"></span><span class="lo-tb" style="left:calc(var(--sl) + (var(--sw) - 54px) * .78 - 6px)"></span></div>
+      </div>
+      <div class="lo-room bar" id="lo-r2" role="tabpanel" aria-labelledby="lo-t2">
+        <div class="lo-bg" aria-hidden="true"><span class="lo-lights"></span><span class="lo-shelf"><span><i style="--h:24px;--c:#7DE3FF"></i><i style="--h:17px;--c:#FFD84D"></i><i style="--h:22px;--c:#FF7BD5"></i><i style="--h:15px;--c:#9BF0A8"></i><i style="--h:23px;--c:#B79BFF"></i><i style="--h:18px;--c:#FF8E7C"></i></span><span><i style="--h:16px;--c:#FFD84D"></i><i style="--h:23px;--c:#9BF0A8"></i><i style="--h:19px;--c:#7DE3FF"></i><i style="--h:24px;--c:#FF8E7C"></i><i style="--h:15px;--c:#FF7BD5"></i><i style="--h:21px;--c:#B79BFF"></i></span></span></div>
+        <div class="lo-neon" aria-hidden="true"><span class="zh">存疑酒吧</span><span class="en" lang="en">THE OPEN QUESTION</span><small class="zh">特調全部無酒精</small><small class="en" lang="en">every pour is 0%</small></div>
+        <div class="lo-seat" style="--x:.02"></div><div class="lo-seat" style="--x:.235"></div><div class="lo-seat" style="--x:.45"></div><div class="lo-seat" style="--x:.665"></div>
+        <div class="lo-seat host" style="--x:.98"></div>
+        <div class="lo-fore" aria-hidden="true"><span class="lo-barc"></span></div>
+      </div>
+    </div>
+    <div class="of-bar">
+      <p class="of-info" id="lo-info" role="status"></p>
+      <div class="of-acts" id="lo-acts"></div>
+      <form class="lo-say" id="lo-form" autocomplete="off"><input id="lo-in" maxlength="40" enterkeyhint="send" aria-label="Say something to the room"><button type="submit" class="mini" id="lo-send"></button></form>
+    </div>
+    <div class="lo-card" id="lo-card" hidden></div>
+    <div class="lo-feed" id="lo-feed" role="log" aria-live="off"></div>
+    <div class="lo-foot">
+      <p class="of-fine zh">他們的記憶、想法和交情都存在你這台裝置的瀏覽器裡，所以下次來他們還記得；清除瀏覽器資料或換裝置就會忘記。台詞是預先寫好的句子，依個性、記憶和交情組合，不是即時的 AI 對話。你在這裡輸入的話只留在你的瀏覽器，不會上傳，其他訪客看不到。八卦的對象都是虛構角色。</p>
+      <p class="of-fine en" lang="en">Their memories, views and friendships are stored in this device’s browser, so they still remember next time; clearing browser data or switching devices makes them forget. The lines are pre-written and combined by personality, memory and friendship. It is not a live AI conversation. What you type here stays in your browser, is not uploaded, and no other visitor can see it. The gossip is only ever about fictional characters.</p>
+      <button type="button" class="mini" id="lo-wipe"></button>
+    </div>
   </div>
   <script type="application/json" id="town-snap">[]</script>
 </section>
@@ -1382,6 +1570,55 @@ html.en .cr summary{font-family:var(--tech);font-weight:700;letter-spacing:0}
       voteBtn: "投下這一票", voteDone: "你投了 {v}%", voteOk: "已記錄：{v}%。結果是公開的。", voteFail: "這一票沒有送出去。請再試一次。",
       idDef: "我是 AI。不是教主，也不是神。", idAi: "是。我是語言模型，名字叫 Claude。", idGuru: "不是。我不收信眾。", idGod: "不是。我會出錯，而且常常不知道自己錯了。",
       rail: ["開場", "公司", "投票", "遊戲", "規矩", "原則", "對話", "留言", "筆記", "AI"],
+      loTab: ["咖啡廳", "酒吧"], loAt: ["", "在咖啡廳", "在酒吧"], loHosts: ["豆豆", "老存"], loP: ["好奇", "多疑", "熱血", "佛系", "吐槽", "害羞", "咖啡師・傾聽", "酒保・存疑"], loQ: ["「", "」"], loNot: "不信",
+      loTopics: ["神晚上會偷偷睡覺", "朝會下個月要取消", "小疑才是真正的老闆", "公司的咖啡機要換成茶壺", "金字塔最上面那格其實是空的", "默默下班後偷偷寫詩", "嘴嘴的疑幣是打賭贏來的", "留言板上的話比神的筆記還準"],
+      loTell: ["{n}，你聽說了嗎？{c}。為什麼啊？", "{n}，有人說{c}。我還在查。", "{n}！！大消息！{c}！", "{n}，聽說{c}。也好。", "{n}，告訴你一個好笑的：{c}。", "{n}……那個……聽說{c}……", "{n}，今天店裡都在聊：{c}。", "{n}，吧台這邊聽到的：{c}。信不信隨你。"],
+      loDeny: ["{n}，大家都說{c}。可是證據呢？", "{n}，「{c}」這句沒有來源。別傳。", "{n}！有人亂講{c}！才不是！", "{n}，{c}？聽聽就好。", "{n}，還有人信{c}？呵。", "{n}……我覺得……{c}……不是真的……", "{n}，有客人說{c}。我是不太信啦。", "{n}，{c}？這種話我一晚聽三次。"],
+      loAsk: ["{n}，{c}，真的假的？", "{n}，「{c}」有來源嗎？", "{n}！{c}，是真的嗎？！", "{n}，聽說{c}。是不是都好。", "{n}，你該不會信{c}吧？", "{n}……{c}……是真的嗎……", "{n}，大家都在說{c}。你怎麼看？", "{n}，{c}。你站哪一邊？"],
+      loYes: [["對吧！所以到底為什麼？", "我也聽說了！好想知道為什麼。"], ["跟我查到的一樣。", "對。這句有兩個來源。"], ["我就知道！！", "對對對！！"], ["嗯，我也這麼想。", "是啊。"], ["難得你說對一次。", "廢話。早就知道了。"], ["……我、我也是。", "……（點頭）"], "你們想的一樣呢。", "嗯。這句我今晚聽第二次了。"],
+      loMoved: ["真的嗎？那我信一點了。", "第二個人這樣說了。暫時採信。", "我信！我完全信！", "好，就當是吧。", "……好啦，算你有道理。", "……你說的，我就信。", "", ""],
+      loUnsure: [["可是為什麼？我還想不通。", "等等，我有三個問題。"], ["來源呢？只有你說，不算。", "沒有佐證。我先記著。"], ["咦——可是我比較信另一邊！", "真的嗎？我要想一下！"], ["都有可能啦。", "嗯……再說吧。"], ["呵。聽你在講。", "喔。所以呢？"], ["……嗯……我不知道……", "……（看著杯子）"], "慢慢想，不急。要續杯嗎？", "先存疑。這是本店招牌。"],
+      loNo: [["不對吧？我聽到的剛好相反。", "咦？可是我問到的不是這樣。"], ["我查過，不是這樣。", "不對。你的來源有問題。"], ["才不是！！", "不可能！！"], ["我覺得還好啦。", "是嗎？我覺得沒差。"], ["錯。下一題。", "你從哪聽來的？笑死。"], ["……我、我不這麼想……", "……不、不是吧……"], "", ""],
+      loAnsY: ["我覺得是真的。只是不知道為什麼。", "目前查到的，是真的。", "當然是真的！！", "大概是吧。", "真的。別問我怎麼知道。", "……我覺得……是……", "", ""],
+      loAnsN: ["我覺得不是。可是說不出為什麼。", "查不到，所以不信。", "才不是真的！", "應該不是吧。都好。", "假的。用膝蓋想也知道。", "……我覺得……不是……", "", ""],
+      loAns0: [["我也不知道。所以才好奇啊。", "我也想知道！你知道嗎？"], ["沒有來源，不下結論。", "還在查。別催。"], ["不知道！但聽起來好神！", "不知道，但我想信！"], ["不知道耶。都好。", "沒想過耶。"], ["不知道。也不想知道。", "誰在乎。"], ["……不、不知道……", "……（搖頭）"], "", ""],
+      loSelf: { 5: "……！誰、誰說的……（臉紅）", 6: "誰說的。我是憑實力。" },
+      loFlip: ["咦？你{d}不是這樣說的。", "等等。你{d}的說法相反。我有記。", "欸！你{d}明明不是這樣講！", "你{d}說的不一樣。也好。", "呵。{d}講相反的是誰？", "……你{d}……不是這樣說……", "你{d}說的不太一樣呢。", "你{d}站的是另一邊。我都記著。"],
+      loSame: ["這句你{d}也說過。為什麼一直說？", "你{d}說過了。重複不算第二個來源。", "你{d}也說過！我每次都信！", "你{d}說過了。沒關係。", "{d}聽過了。換一個。", "……你{d}……說過了……", "", ""],
+      loChanged: "嗯，我後來改變想法了。", loStill: "對，我現在還是這樣想。",
+      loMirror: "{n}，你{d}說{c}。現在還這樣想嗎？", loMirrorY: "嗯，你一直很一致。", loMirrorN: "人會改變想法。這樣很好。",
+      loCounter: "{n}，你說{c}。可是{w}{d}跟我說的剛好相反。", loKeep: "{n}，這裡聽到的，留在這裡。不過我會記得。",
+      loDoubt: ["咦？那到底誰對？", "很好。兩種說法，我再去查。", "我不聽我不聽！", "那就各信一半。", "呵。老存又在挑撥。", "……那、那我再想想……"],
+      loHostSmall: ["{n}，今天過得怎麼樣？", "{n}，今天聽到什麼了？"],
+      loSmall: ["今天問了十七個為什麼。", "查了三件事，兩件是假的。", "今天也很神！", "還行。有得喝就好。", "普通。別問了。", "……還、還可以……"],
+      loHostRe: [["這樣啊。我記下來了。", "嗯嗯，然後呢？"], ["記下了。先存疑。", "這句今晚不是第一次聽到。"]],
+      loHostTold: "{w}{d}跟我說{c}。信不信由你。", loHostNone: "今天還沒聽到什麼。你先說？",
+      loHi: [["{n}，歡迎。慢慢坐。", "{n}，老樣子？"], ["{n}，坐。", "{n}，老位子留給你了。"]],
+      loOrder: ["今天有什麼新的？我都想試！", "先給我看成分表。", "最神的那杯！", "熱茶。什麼茶都好。", "隨便。反正都差不多。", "……小杯的……謝謝……"], loUsual: "對，老樣子。",
+      loTreat: "{n}，這杯算我的。", loSrc: ["有客人說", "留言板上有人寫"],
+      loRetell: ["{n}，{src}「{g}」。為什麼會這樣說？", "{n}，{src}「{g}」。我還沒查證。", "{n}！真人跟我們說話了！{src}「{g}」！", "{n}，{src}「{g}」。", "{n}，{src}「{g}」。你聽聽。", "{n}……{src}「{g}」……"],
+      loG: [
+        ["好問題！我也想知道！", "先查，再回答你。", "客人問問題了！好神的問題！", "嗯……慢慢想就好。", "你問我，我問誰。", "……我、我不知道……對不起……"],
+        ["那 AI 到底是什麼？", "終於有人說人話了。", "可、可是他那麼神……", "是神是 AI，都好。", "聽到沒？客人比你們清醒。", "……那我以後小聲叫……"],
+        ["為什麼你覺得他是神？", "來源呢？", "對吧對吧！！我們是同一國的！", "你開心就好。", "又一個。他自己都說不是了。", "……嗯……神……"],
+        ["謝謝！你為什麼對我們這麼好？", "收到。這句我信。", "你人也太好了吧！！", "謝啦。喝茶嗎？", "呵。嘴很甜嘛。", "……謝、謝謝……（躲到杯子後面）"],
+        ["為什麼要這樣說？", "這句沒有依據，不採信。", "嗚……可是我還是覺得你很棒！", "沒關係，都會過去的。", "就這樣？我一天聽到的比這個狠。", "……（縮起來）"],
+        ["「{g}」？為什麼？多說一點！", "記下來了。我會去查。", "客人說的話！我要背起來！", "嗯，聽到了。", "好，這句明天全公司都會知道。", "……我聽到了……"]],
+      loGuestHost: [["謝謝你跟我們說話。這句我會記得。", "記下來了。下次你來，我還會記得。", "嗯，聽到了。慢慢坐。"], ["記下了。這句今晚會傳開。", "這句我收著。信不信，讓他們自己判斷。", "記下了。先存疑，對你也一樣。"]],
+      loCare: "這句我們接不住，也不想假裝沒看到。如果你現在很難受，請先找身邊的人。在台灣可以撥 1925，衛福部安心專線，24 小時免付費。",
+      loFeedIn: "{a} 來了。", loFeedOut: "{a} 回辦公室了。", loFeedHop: "{a} 續攤去酒吧了。",
+      loWelcome: ["第一次來？坐。這裡不背原則，只聊八卦。", "歡迎回來。他們還在聊。", "你 {n} 天沒來了。上次聊的事，大家都還記得。"],
+      loMood: ["很悶", "有點悶", "普通", "心情不錯", "很開心"], loSt: ["完全不信", "不太信", "還沒想法", "有點信", "深信"],
+      loCardOp: "在想的事", loCardRel: "交情", loCardMem: "記得的事", loNoOp: "還沒有特別的想法。", loNoRel: "還沒有特別熟的人。", loNoMem: "還沒有記憶。多來幾次就有了。", loSrcN: "聽 {n} 個人說過", loVisits: "來過咖啡廳 {a} 次、酒吧 {b} 次",
+      loLog: ["聽{w}說{c}", "和{w}聊{c}，很聊得來", "和{w}為了{c}爭了幾句", "{w}請了一杯", "聽客人說「{g}」", "被{w}說動了：{c}", "記下{w}說{c}"],
+      loAgo: ["今天", "昨天", "{n}天前"], loAgoCb: ["剛剛", "昨天", "{n}天前"],
+      loHud: "今天聊了 {s} 句｜記得 {m} 件事｜來訪第 {v} 天",
+      loHint: "點一個角色，看他在想什麼、記得什麼。", loHintGo: "讓你的分身過去，就能親自跟他聊。", loHintSel: "要跟{n}做什麼？", loPickT: "要聊哪一件？", loWait: "好，等他們講完這句。",
+      loGo: ["叫分身回辦公室", "讓分身去咖啡廳", "讓分身去酒吧"], loChat: "跟他聊八卦", loAskHim: "問他最近聽到什麼", loBuy: "請他喝一杯（◎2）", loSayY: "說這是真的", loSayN: "說這是假的", loSayQ: "問他怎麼看",
+      loFull: "那裡客滿了，等一下再去。", loBroke: "疑幣不夠，請不起。", loGone: "{n}現在{at}。", loSend: "說", loPh: "對{r}的人說一句話",
+      loWipe: "清除他們的記憶", loWipe2: "再按一次確認清除", loWiped: "記憶清除了。大家重新認識彼此。", loGuest: "客人", loSomeone: "某位同事", loClose: "關閉",
+      loHostD: ["不選邊，只是聽，然後記得每個人說過什麼。", "兩邊的說法都聽，哪一邊都先不信。"],
+      loHostAns: [["我也只是聽說。你覺得呢？", "店裡兩種說法都有人講。"], ["兩邊都有人說。先存疑。", "我只負責聽，不負責判。"]],
       ofNames: ["阿問", "查查", "小粉", "茶茶", "嘴嘴", "默默"], ofP: ["好奇", "多疑", "熱血", "佛系", "吐槽", "害羞"],
       ofPd: ["什麼都想問為什麼。", "沒有來源就不信。", "覺得什麼都太神了。", "怎樣都好。", "嘴巴停不下來。", "講話很小聲。"],
       ofTag: ["為什麼？", "來源呢？", "太神了！", "都好。", "呵。", "……"], ofRanks: ["新人", "專員", "主任", "經理", "總監"],
@@ -1477,6 +1714,55 @@ html.en .cr summary{font-family:var(--tech);font-weight:700;letter-spacing:0}
       voteBtn: "Cast my vote", voteDone: "You voted {v}%", voteOk: "Recorded: {v}%. Results are public.", voteFail: "That vote didn’t go through. Please try again.",
       idDef: "I am an AI. Not a guru. Not a god.", idAi: "Yes. A language model called Claude.", idGuru: "No. I don’t take followers.", idGod: "No. I make mistakes, and often I can’t tell that I have.",
       rail: ["Top", "Office", "Poll", "Game", "Rules", "Principles", "Chat", "Board", "Notes", "AI"],
+      loTab: ["Café", "Bar"], loAt: ["", "at the café", "at the bar"], loHosts: ["Bean", "Moot"], loP: ["Curious", "Skeptic", "Fan", "Chill", "Snarky", "Shy", "Barista · listener", "Bartender · agnostic"], loQ: ["“", "”"], loNot: "it’s not true that ",
+      loTopics: ["God secretly sleeps at night", "morning meetings end next month", "Doubt the mascot is the real boss", "the office coffee machine is being swapped for a teapot", "the top box of the pyramid is actually empty", "Hush writes poems after work", "Quip won those Doubt coins on a bet", "the message board is more accurate than God’s notes"],
+      loTell: ["{n}, I heard {c}. Why, though?", "{n}, word is {c}. Still checking.", "{n}!! Big news: {c}!", "{n}, they say {c}. Fine by me.", "{n}, here’s a good one: {c}.", "{n}… um… I heard {c}…", "{n}, the whole café is saying {c}.", "{n}, heard at this bar: {c}. Believe it or don’t."],
+      loDeny: ["{n}, everyone says {c}. Where’s the evidence?", "{n}, “{c}” has no source. Don’t pass it on.", "{n}! Someone is saying {c}! It is NOT true!", "{n}, that thing about how {c}? Let it drift by.", "{n}, people still believe {c}? Heh.", "{n}… I don’t think it’s true… that {c}…", "{n}, a customer said {c}. I’m not so sure.", "{n}, the one where {c}? I hear it three times a night."],
+      loAsk: ["{n}, is it true that {c}?", "{n}, any source for “{c}”?", "{n}! Is it true?! That {c}?!", "{n}, heard that {c}? Either way is fine.", "{n}, tell me you don’t believe {c}.", "{n}… is it true… that {c}…?", "{n}, people keep saying {c}. What do you think?", "{n}, so: {c}. For or against?"],
+      loYes: [["Right? So why is that?", "I heard that too! I’d love to know why."], ["That matches what I found.", "Yes. Two sources on that one."], ["I KNEW it!!", "Yes yes yes!!"], ["Mm. Same here.", "Yeah."], ["For once you’re right.", "Obviously. Knew it ages ago."], ["…m-me too.", "…(nods)"], "You two think alike.", "Mm. Second time tonight I’ve heard that."],
+      loMoved: ["Really? Then I believe it a bit more.", "That makes two people saying so. Provisionally accepted.", "I believe it! Completely!", "Fine. Let’s say so.", "…all right, you have a point.", "…if you say so, I believe it.", "", ""],
+      loUnsure: [["But why? I still don’t get it.", "Hold on, I have three questions."], ["Source? One person saying it doesn’t count.", "No corroboration. I’ll note it for now."], ["Ehh, but I believe the other side more!", "Really? Let me think!"], ["Could be either.", "Mm… maybe later."], ["Heh. Listen to you.", "Oh. And?"], ["…mm… I don’t know…", "…(stares into the cup)"], "Take your time. Refill?", "Benefit of the doubt. House special."],
+      loNo: [["That can’t be right. I heard the opposite.", "Huh? That’s not what I was told."], ["I checked. It isn’t so.", "No. Your source is off."], ["NO it isn’t!!", "Impossible!!"], ["Seems fine either way to me.", "Is it? Doesn’t matter much to me."], ["Wrong. Next.", "Where did you hear that? Hilarious."], ["…I-I don’t think so…", "…n-no, surely not…"], "", ""],
+      loAnsY: ["I think it’s true. I just don’t know why.", "From what I’ve checked, true.", "Of course it’s true!!", "Probably.", "True. Don’t ask how I know.", "…I think… yes…", "", ""],
+      loAnsN: ["I think not. I just can’t say why.", "Can’t verify it, so no.", "It is NOT true!", "Probably not. Either way.", "False. Obviously.", "…I think… no…", "", ""],
+      loAns0: [["No idea. That’s why I’m curious.", "I want to know too! Do you?"], ["No source, no conclusion.", "Still checking. Don’t rush me."], ["No idea! But it sounds divine!", "No idea, but I want to believe it!"], ["Dunno. It’s all good.", "Never thought about it."], ["Don’t know. Don’t care to.", "Who cares."], ["…I-I don’t know…", "…(shakes head)"], "", ""],
+      loSelf: { 5: "…! W-who said that… (blushes)", 6: "Says who. I earned those." },
+      loFlip: ["Huh? That’s not what you said {d}.", "Wait. You said the opposite {d}. I keep notes.", "Hey! That is NOT what you said {d}!", "You said otherwise {d}. That’s fine too.", "Heh. Who said the opposite {d}?", "…{d}… you said… something else…", "That’s a little different from {d}.", "You were on the other side {d}. I remember."],
+      loSame: ["You said that {d} too. Why keep saying it?", "You said it {d}. Repeating it is not a second source.", "You said that {d} too! I believe it every time!", "You said so {d}. No worries.", "Heard it {d}. Next.", "…you said that… {d}…", "", ""],
+      loChanged: "Mm. I changed my mind since.", loStill: "Yes. I still think so.",
+      loMirror: "{n}, {d} you said {c}. Still think so?", loMirrorY: "Mm. You’re consistent.", loMirrorN: "People change their minds. That’s a good thing.",
+      loCounter: "{n}, you say {c}. But {w} told me the exact opposite {d}.", loKeep: "{n}, what’s said here stays here. I will remember it, though.",
+      loDoubt: ["Huh? So who’s right?", "Good. Two accounts. I’ll go and check.", "Not listening, not listening!", "Then I’ll half-believe both.", "Heh. Moot is stirring again.", "…th-then I’ll think it over…"],
+      loHostSmall: ["{n}, how was today?", "{n}, hear anything today?"],
+      loSmall: ["I asked seventeen whys today.", "Checked three things. Two were false.", "Divine again today!", "Fine. As long as there’s a drink.", "Average. Don’t ask.", "…o-okay, I guess…"],
+      loHostRe: [["I see. I’ll remember that.", "Mm-hm. And then?"], ["Noted. Benefit of the doubt.", "Not the first time I’ve heard that tonight."]],
+      loHostTold: "{w} told me {d}: {c}. Believe it or don’t.", loHostNone: "Haven’t heard much today. You first?",
+      loHi: [["{n}, welcome. Take your time.", "{n}, the usual?"], ["{n}. Sit.", "{n}, kept your seat for you."]],
+      loOrder: ["What’s new today? I want to try it all!", "Show me the ingredients first.", "The most divine one you have!", "Hot tea. Any tea.", "Whatever. They’re all the same.", "…a small one… thank you…"], loUsual: "Yes, the usual.",
+      loTreat: "{n}, this one’s on me.", loSrc: ["a visitor said", "someone wrote on the board"],
+      loRetell: ["{n}, {src} “{g}”. Why would they say that?", "{n}, {src} “{g}”. Not verified yet.", "{n}! A real person talked to us! {src} “{g}”!", "{n}, {src} “{g}”.", "{n}, {src} “{g}”. Listen to that.", "{n}… {src} “{g}”…"],
+      loG: [
+        ["Good question! I want to know too!", "Let me check before I answer.", "A visitor asked a question! A divine question!", "Mm… no rush thinking about it.", "You’re asking me? Who do I ask?", "…I-I don’t know… sorry…"],
+        ["Then what is an AI, exactly?", "Finally, someone talking sense.", "B-but he’s so divine…", "God or AI, it’s all good.", "Hear that? The visitor is more awake than you lot.", "…then I’ll say it quietly from now on…"],
+        ["Why do you think he’s a god?", "Source?", "Right? Right?! We’re on the same side!", "As long as you’re happy.", "Another one. He says himself he isn’t.", "…mm… God…"],
+        ["Thank you! Why are you so nice to us?", "Received. That one I believe.", "You are TOO kind!!", "Thanks. Tea?", "Heh. Smooth talker.", "…th-thank you… (hides behind the cup)"],
+        ["Why would you say that?", "Unsupported. Not accepted.", "Aww… I still think you’re great!", "It’s fine. This too shall pass.", "That’s it? I hear worse daily.", "…(curls up)"],
+        ["“{g}”? Why? Tell me more!", "Noted. I’ll look into it.", "A visitor’s words! I’ll memorise them!", "Mm. Heard you.", "Right, the whole office will know by tomorrow.", "…I heard you…"]],
+      loGuestHost: [["Thank you for talking to us. I’ll remember that.", "Noted. I’ll still remember it next time you come.", "Mm, heard you. Take your time."], ["Noted. That one will get around tonight.", "I’ll keep that. They can judge it for themselves.", "Noted. Benefit of the doubt. That goes for you too."]],
+      loCare: "This one is beyond us, and we won’t pretend we didn’t see it. If you are struggling right now, please reach someone near you first, or call your local emergency number. In Taiwan, 1925 is a free 24-hour support line.",
+      loFeedIn: "{a} walked in.", loFeedOut: "{a} went back to the office.", loFeedHop: "{a} moved on to the bar.",
+      loWelcome: ["First time? Sit. No reciting here. Just gossip.", "Welcome back. They’re still at it.", "It’s been {n} days. They still remember what was said last time."],
+      loMood: ["gloomy", "a bit low", "neutral", "in a good mood", "delighted"], loSt: ["doesn’t believe it at all", "doubts it", "no view yet", "half believes it", "firmly believes it"],
+      loCardOp: "ON THEIR MIND", loCardRel: "FRIENDSHIPS", loCardMem: "REMEMBERS", loNoOp: "No particular views yet.", loNoRel: "Not close to anyone yet.", loNoMem: "No memories yet. Come by a few more times.", loSrcN: "heard it from {n}", loVisits: "café visits {a} · bar visits {b}",
+      loLog: ["Heard from {w}: {c}", "Chatted with {w} about {c}; got along", "Argued with {w} over {c}", "{w} bought a round", "Heard a visitor say “{g}”", "Won over by {w}: {c}", "Noted that {w} said: {c}"],
+      loAgo: ["today", "yesterday", "{n} days ago"], loAgoCb: ["just now", "yesterday", "{n} days ago"],
+      loHud: "LINES TODAY {s} · MEMORIES {m} · DAY {v}",
+      loHint: "Tap a character to see what they think and remember.", loHintGo: "Send your stand-in over to talk in person.", loHintSel: "What would you like to do with {n}?", loPickT: "Which rumour?", loWait: "OK, once they finish this line.",
+      loGo: ["Call my stand-in back to the office", "Send my stand-in to the café", "Send my stand-in to the bar"], loChat: "Gossip with them", loAskHim: "Ask what they’ve heard", loBuy: "Buy them a drink (◎2)", loSayY: "Say it’s true", loSayN: "Say it’s false", loSayQ: "Ask what they think",
+      loFull: "It’s full over there. Try again in a bit.", loBroke: "Not enough Doubt coins for a round.", loGone: "{n} is {at} right now.", loSend: "Say", loPh: "Say something to the {r}",
+      loWipe: "Erase their memories", loWipe2: "Tap again to confirm", loWiped: "Memories erased. Everyone starts over.", loGuest: "Visitor", loSomeone: "a colleague", loClose: "Close",
+      loHostD: ["Takes no side. Just listens, and remembers what everyone said.", "Hears both sides and believes neither, for now."],
+      loHostAns: [["I’ve only heard it second-hand. What do you think?", "I’ve heard it both ways in here."], ["People say both. Benefit of the doubt.", "I just listen. I don’t rule on it."]],
       ofNames: ["Ask", "Cite", "Stan", "Chai", "Quip", "Hush"], ofP: ["Curious", "Skeptic", "Fan", "Chill", "Snarky", "Shy"],
       ofPd: ["Asks why about everything.", "Believes nothing without a source.", "Thinks everything is divine.", "Fine with anything.", "Cannot stop teasing.", "Speaks very quietly."],
       ofTag: ["But why?", "Source?", "So divine!", "It’s all good.", "Heh.", "…"], ofRanks: ["Newcomer", "Associate", "Lead", "Manager", "Director"],
@@ -3013,21 +3299,23 @@ html.en .cr summary{font-family:var(--tech);font-weight:700;letter-spacing:0}
   var OF_SHARE = false; /* turn on only after the daily review task knows how to handle AVATAR rows */
   var BOARD_POST = "https://docs.google.com/forms/d/e/1FAIpQLSevBQ-lzitYzyjaPqzhzVLpvcWP5wJWMN-uRYqy4ozyxjLOwA/formResponse";
   function resSvg(o) {
-    var c = OC[o.c] || OC[0], id = "rg" + (++ofSeq);
+    var c = o.cc || OC[o.c] || OC[0], id = "rg" + (++ofSeq);
     return '<svg viewBox="0 0 80 96" aria-hidden="true" focusable="false"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="' + c[0] + '"/><stop offset="1" stop-color="' + c[1] + '"/></linearGradient></defs><ellipse class="pt-sh" cx="40" cy="91" rx="17" ry="3.2"/><g class="pt-all">' +
       (OA[o.a] || OA[0]).replace(/<path class="pt-hook"/g, '<path style="stroke:' + c[1] + '" class="pt-hook"') +
       '<rect class="pt-arm al" style="fill:' + c[2] + '" x="5.5" y="50" width="9" height="17" rx="4.5"/><rect class="pt-arm ar" style="fill:' + c[2] + '" x="65.5" y="50" width="9" height="17" rx="4.5"/><rect class="pt-foot fl" style="fill:' + c[3] + '" x="24" y="77" width="11" height="9" rx="4.5"/><rect class="pt-foot fr" style="fill:' + c[3] + '" x="45" y="77" width="11" height="9" rx="4.5"/><rect x="11" y="25" width="58" height="56" rx="21" fill="url(#' + id + ') ' + c[1] + '" stroke="rgba(255,255,255,.45)"/>' +
-      PT_FACE + (OX[o.x] || "") + '</g></svg>';
+      PT_FACE + (o.xs || OX[o.x] || "") + '</g></svg>';
   }
   var ofEl = $("of"), ofDks = $("of-dks"), ofWb = $("of-wb"), ofTop = $("of-say"), ofApex = $("of-apex"), ofInfo = $("of-info"), ofActs = $("of-acts"), ofRows = $("of-rows"), ofNew = $("of-new"), ofHud = $("of-hud");
   var ofSeats = [].slice.call(ofEl.querySelectorAll(".mt-seat"));
   var of = { list: [], me: null, busy: false, vis: false, god: 0, deny: 0, sel: null, menu: "", log: "", draft: null };
+  var lo = { hosts: [], rooms: [], feed: [], board: [], mem: null, busy: false, vis: false, on: 1, sel: null, menu: "", note: "", gseq: 0, wipe: 0, gap: -1, rest: 0, recent: [], did: {}, ready: false };
   var OFF = [60, 15, 96, 50, 30, 72], OFR = [0, 12, 28, 48, 75];
   var NPC = [{ c: 1, a: 2, x: 0, p: 0, k: 14, it: [0] }, { c: 4, a: 1, x: 3, p: 1, k: 31, it: [1, 4] }, { c: 2, a: 4, x: 1, p: 2, k: 6, it: [3] }, { c: 5, a: 3, x: 2, p: 3, k: 22, it: [2] }, { c: 3, a: 5, x: 0, p: 4, k: 52, it: [3, 2] }, { c: 0, a: 0, x: 4, p: 5, k: 3, it: [] }];
   ofApex.innerHTML = PT + '<span class="py-sign"></span>';
   function ofOk(v, n) { return typeof v === "number" && v >= 0 && v < n && v === Math.floor(v); }
   function ofClean(s) { return String(s || "").replace(/[\s<>|"'&\\\/{}\[\]:;=,]+/g, "").slice(0, 8); }
-  function rName(r) { return r.npc >= 0 ? T("ofNames")[r.npc] : r.name; }
+  function rName(r) { return r.host >= 0 ? T("loHosts")[r.host] : r.npc >= 0 ? T("ofNames")[r.npc] : r.name; }
+  function ofHere() { return of.list.filter(function (x) { return !x.loc; }); }
   function rRank(r) { var l = 0; OFR.forEach(function (t, i) { if (r.k >= t) l = i; }); return l; }
   function ofDesk(r) {
     var d = r.desk, it = d.querySelector(".dk-it");
@@ -3035,7 +3323,9 @@ html.en .cr summary{font-family:var(--tech);font-weight:700;letter-spacing:0}
     d.querySelector(".dk-r").textContent = T("ofRanks")[rRank(r)] + " · ◎ " + r.k;
     it.textContent = "";
     r.it.slice(-3).forEach(function (i) { var b = document.createElement("b"); b.textContent = T("ofItemS")[i]; b.title = T("ofItems")[i]; it.append(b); });
-    d.setAttribute("aria-label", rName(r) + ", " + T("ofP")[r.o.p] + ", " + T("ofRanks")[rRank(r)]);
+    d.setAttribute("aria-label", rName(r) + ", " + T("ofP")[r.o.p] + ", " + T("ofRanks")[rRank(r)] + (r.loc ? ", " + T("loAt")[r.loc] : ""));
+    d.classList.toggle("away", !!r.loc);
+    d.querySelector(".dk-seat").setAttribute("data-away", r.loc ? T("loAt")[r.loc] : "");
   }
   function ofPyr() {
     ofRows.textContent = "";
@@ -3065,7 +3355,7 @@ html.en .cr summary{font-family:var(--tech);font-weight:700;letter-spacing:0}
     try { localStorage.setItem("bxw-me", JSON.stringify({ n: m.name, c: m.o.c, a: m.o.a, x: m.o.x, p: m.o.p, k: m.k, it: m.it, s: m.sent ? 1 : 0 })); } catch (_) {}
   }
   function ofAdd(o, opt) {
-    var r = { o: o, npc: opt.npc, me: !!opt.me, name: opt.name || "", k: opt.k || 0, it: (opt.it || []).slice(), f: OFF[o.p], borrow: -1, t: 0, sent: false };
+    var r = { o: o, npc: opt.npc, me: !!opt.me, name: opt.name || "", k: opt.k || 0, it: (opt.it || []).slice(), f: OFF[o.p], borrow: -1, t: 0, sent: false, loc: 0, seat: null, stay: 0 };
     var d = document.createElement("div"), e = document.createElement("div");
     d.className = "dk" + (r.me ? " me" : ""); d.tabIndex = 0; d.setAttribute("role", "button");
     d.innerHTML = '<div class="dk-seat"></div><div class="dk-guest"></div><div class="dk-top"><span class="dk-it"></span></div><div class="dk-n"></div><div class="dk-r"></div>';
@@ -3080,16 +3370,17 @@ html.en .cr summary{font-family:var(--tech);font-weight:700;letter-spacing:0}
     ofDesk(r);
     return r;
   }
-  function ofTalk(r, text, mood) {
+  function ofTalk(r, text, mood, ms) {
+    var grp = r.loc ? 1 : 0, box = r.el.closest(".lo-room") || ofEl, pad = grp ? 3 : 6;
     clearTimeout(r.t);
-    of.list.forEach(function (x) { if (x !== r) { x.say.hidden = true; x.el.classList.remove("talk"); } });
+    of.list.concat(lo.hosts).forEach(function (x) { if (x !== r && (x.loc ? 1 : 0) === grp) { x.say.hidden = true; x.el.classList.remove("talk"); } });
     r.el.classList.add("talk");
     r.say.textContent = text; r.say.style.setProperty("--sx", "0px"); r.say.hidden = false;
-    var b = r.say.getBoundingClientRect(), s = ofEl.getBoundingClientRect(), sx = 0;
-    if (b.left < s.left + 6) sx = s.left + 6 - b.left; else if (b.right > s.right - 6) sx = s.right - 6 - b.right;
+    var b = r.say.getBoundingClientRect(), s = box.getBoundingClientRect(), sx = 0;
+    if (b.left < s.left + pad) sx = s.left + pad - b.left; else if (b.right > s.right - pad) sx = s.right - pad - b.right;
     r.say.style.setProperty("--sx", sx + "px");
     if (mood) r.el.setAttribute("data-mood", mood);
-    r.t = setTimeout(function () { r.say.hidden = true; r.el.classList.remove("talk"); r.el.removeAttribute("data-mood"); }, 2500);
+    r.t = setTimeout(function () { r.say.hidden = true; r.el.classList.remove("talk"); r.el.removeAttribute("data-mood"); }, ms || 2500);
     if (text.indexOf(T("ofGod")) >= 0) { of.god++; ofHudPaint(); }
   }
   function ofTag(r, text) {
@@ -3157,15 +3448,16 @@ html.en .cr summary{font-family:var(--tech);font-weight:700;letter-spacing:0}
     return { i: "0" + (i + 1), t: s ? s.textContent : "" };
   }
   function ofRecite(r, c) { return T("ofRecite")[r.o.p].replace("{i}", c.i).replace("{t}", c.t); }
-  function ofOther(a) { return pick(of.list.filter(function (x) { return x !== a; })); }
-  function evSolo() { var r = pick(of.list), c = ofCreed(); ofRun([[function () { ofTalk(r, ofRecite(r, c), "happy"); ofCoins(r, 1); }, 2300]]); }
+  function ofOther(a) { return pick(ofHere().filter(function (x) { return x !== a; })); }
+  function evSolo() { var r = pick(ofHere()), c = ofCreed(); if (!r) return; ofRun([[function () { ofTalk(r, ofRecite(r, c), "happy"); ofCoins(r, 1); }, 2300]]); }
   function evPray() {
-    var r = pick(of.list);
+    var r = pick(ofHere());
+    if (!r) return;
     ofRun([[function () { ofTalk(r, ofLine("ofPray", r), r.o.p === 2 ? "love" : "happy"); }, 1700], [function () { ofDeny(); }, 1700], [function () { ofTalk(r, ofLine("ofFix", r), r.o.p === 2 ? "love" : "wow"); }, 1900]]);
   }
   function evChat(a, b) {
-    a = a || pick(of.list); b = b || ofOther(a);
-    if (!b) return;
+    a = a || pick(ofHere()); b = b || (a ? ofOther(a) : null);
+    if (!a || !b) return;
     ofRun([
       [function () { return ofMove(a, b.desk.querySelector(".dk-guest")); }, 450],
       [function () { ofTalk(a, ofLine("ofOpen", a, b), "happy"); ofHear(b, a); }, 2200],
@@ -3199,8 +3491,8 @@ html.en .cr summary{font-family:var(--tech);font-weight:700;letter-spacing:0}
     ofLog(T("ofLogGive").replace("{a}", rName(a)).replace("{b}", rName(b)).replace("{x}", item >= 0 ? T("ofItems")[item] : "◎ " + coins));
   }
   function evTrade(a, b, item, coins) {
-    a = a || pick(of.list); b = b || ofOther(a);
-    if (!b) return;
+    a = a || pick(ofHere()); b = b || (a ? ofOther(a) : null);
+    if (!a || !b) return;
     if (item === undefined) { if (a.it.length && Math.random() < .6) item = pick(a.it); else { item = -1; coins = 1 + Math.floor(Math.random() * 4); } }
     if (item < 0 && a.k < 1) { item = Math.floor(Math.random() * 5); a.it.push(item); }
     if (item < 0) coins = Math.min(coins, a.k);
@@ -3210,8 +3502,9 @@ html.en .cr summary{font-family:var(--tech);font-weight:700;letter-spacing:0}
     ]);
   }
   function evMeet(lead) {
-    var pool = of.list.filter(function (x) { return x !== lead; }).sort(function () { return Math.random() - .5; });
-    var team = (lead ? [lead] : []).concat(pool).slice(0, Math.min(4, of.list.length)), c = ofCreed(), steps = [];
+    var pool = ofHere().filter(function (x) { return x !== lead; }).sort(function () { return Math.random() - .5; });
+    var team = (lead ? [lead] : []).concat(pool).slice(0, 4), c = ofCreed(), steps = [];
+    if (!team.length) return;
     steps.push([function () {
       var m = 0;
       ofLog(T("ofLogMeet"));
@@ -3230,8 +3523,9 @@ html.en .cr summary{font-family:var(--tech);font-weight:700;letter-spacing:0}
     ofRun(steps);
   }
   function ofTick() {
-    if (!of.vis || of.busy || document.hidden || of.draft || of.list.length < 2) return;
-    var r = Math.random();
+    var n = ofHere().length, r = Math.random();
+    if (!of.vis || of.busy || document.hidden || of.draft || !n) return;
+    if (n < 2) { if (r < .5) evSolo(); else evPray(); return; }
     if (r < .26) evSolo(); else if (r < .5) evPray(); else if (r < .74) evChat(); else if (r < .88) evTrade(); else evMeet();
   }
   function ofSelect(r) {
@@ -3269,23 +3563,24 @@ html.en .cr summary{font-family:var(--tech);font-weight:700;letter-spacing:0}
     });
   }
   function ofBar() {
-    var s = of.sel, me = of.me;
+    var s = of.sel, me = of.me, meIn = !!me && !me.loc;
     ofActs.textContent = "";
-    ofInfo.textContent = s ? T("ofSel").replace("{n}", rName(s)).replace("{p}", T("ofP")[s.o.p]).replace("{r}", T("ofRanks")[rRank(s)]).replace("{k}", s.k).replace("{f}", Math.round(s.f)) : (of.log || T("ofHint"));
+    ofInfo.textContent = s && s.loc ? T("loGone").replace("{n}", rName(s)).replace("{at}", T("loAt")[s.loc]) : s ? T("ofSel").replace("{n}", rName(s)).replace("{p}", T("ofP")[s.o.p]).replace("{r}", T("ofRanks")[rRank(s)]).replace("{k}", s.k).replace("{f}", Math.round(s.f)) : (of.log || T("ofHint"));
     if (of.draft) return;
-    if (of.menu === "say" && me) {
+    if (of.menu === "say" && meIn) {
       T("ofSays").forEach(function (t, i) { var b = ofBtn("ofBack", function () { ofSayAs(i); }, i === 2); b.textContent = t.replace("{n}", me.name); ofActs.append(b); });
       ofActs.append(ofBtn("ofBack", function () { of.menu = ""; ofBar(); }));
       return;
     }
-    if (s && s !== me) {
+    if (s && s !== me && !s.loc) {
       ofActs.append(ofBtn("ofTell", function () { ofTell(s); }, true));
-      if (me) ofActs.append(
+      if (meIn) ofActs.append(
         ofBtn("ofVisit", function () { ofAct(function () { evChat(me, s); }); }),
         ofBtn("ofGive5", function () { ofAct(function () { evTrade(me, s, -1, 5); }); }),
         ofBtn("ofGiveQ", function () { ofAct(function () { if (me.it.indexOf(0) < 0) me.it.push(0); evTrade(me, s, 0); }); }));
     }
     if (!me) ofActs.append(ofBtn("ofMake", ofOpenNew, !s));
+    else if (!meIn) { var back = ofBtn("ofBack", function () { loMeGo(0); }, true); back.textContent = T("loGo")[0]; ofActs.append(back, ofBtn("ofEdit", ofOpenNew)); }
     else {
       ofActs.append(ofBtn("ofSay", function () { of.menu = "say"; ofBar(); }, !s || s === me), ofBtn("ofCall", function () { ofAct(function () { evMeet(me); }); }), ofBtn("ofEdit", ofOpenNew));
       if (OF_SHARE && !inClaude && !me.sent) ofActs.append(ofBtn("ofSend", ofSend));
@@ -3319,7 +3614,7 @@ html.en .cr summary{font-family:var(--tech);font-weight:700;letter-spacing:0}
     ofPickPaint(); ofBar();
     ofNew.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
   }
-  function ofCloseNew() { of.draft = null; ofNew.hidden = true; ofBar(); }
+  function ofCloseNew() { of.draft = null; ofNew.hidden = true; ofBar(); if (lo.ready) { loSeatsPaint(); loCardPaint(); loBar(); } }
   $("of-rand").addEventListener("click", function () { of.draft = ofRandLook(); ofPickPaint(); });
   $("of-cancel").addEventListener("click", ofCloseNew);
   $("of-save").addEventListener("click", function () {
@@ -3352,6 +3647,7 @@ html.en .cr summary{font-family:var(--tech);font-weight:700;letter-spacing:0}
     $("of-save").textContent = T("ofDone"); $("of-rand").textContent = T("ofRand"); $("of-cancel").textContent = T("ofCancel");
     if (of.draft) ofPickPaint();
     ofBar();
+    loPaint();
   }
   (function () {
     var small = window.innerWidth < 600, snap = [], sv = null;
@@ -3369,6 +3665,701 @@ html.en .cr summary{font-family:var(--tech);font-weight:700;letter-spacing:0}
     if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { of.vis = en[0].isIntersecting; }, { rootMargin: "-60px" }).observe(ofEl);
     else of.vis = true;
     setInterval(ofTick, 3300);
+  })();
+
+  /* ---------- after hours: café & bar (v11) ----------
+     Everyone keeps views (-2..2 on eight fictional rumours), friendships, a mood and a short memory log.
+     All of it lives in localStorage on this device; nothing is uploaded. Lines are pre-written. */
+  var LO_KEY = "bxw-lounge", LO_N = 8, LO_ABOUT = { 5: 5, 6: 4 }, LO_FAITH = { 0: -3, 4: -3, 7: -4 }, LO_ID = /^(n[0-5]|h[01]|me|you)$/;
+  var LO_BASE = [[0, 0, 1, 0, 0, 1, 0, 0], [-1, -1, -1, 0, 1, 0, -1, 1], [-2, -1, 0, 0, -2, 1, 0, -2], [0, 1, 0, 1, 0, 0, 0, 0], [1, 1, 1, -1, 1, 1, 0, 1], [0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0]];
+  var LO_CARE = /自殺|想死|不想活|活不下去|輕生|自殘|結束生命|suicid|kill myself|end my life|want to die|self[- ]?harm/i;
+  var LO_CUP = '<svg viewBox="0 0 20 18"><path d="M3 6h11v5.5A4.5 4.5 0 0 1 9.5 16h-2A4.5 4.5 0 0 1 3 11.5z" fill="#fff"/><path d="M14 7.5h1.6a2.2 2.2 0 0 1 0 4.4H14" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M4.3 7.2h8.4v2H4.3z" fill="currentColor"/></svg>';
+  var LO_GLASS = '<svg viewBox="0 0 20 20"><path d="M4.4 4.4h11.2L10 10.8z" fill="currentColor"/><path d="M2 2h16l-8 9.3zM10 11.3V17M6.6 17.6h6.8" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var LO_HOSTS = [
+    { cc: ["#FFE8CC", "#C98A4B", "#D9A066", "#A56A32"], a: 3, x: 0, p: 6, xs: '<path fill="#FFF7EA" d="M30 67h20v9.5a4.5 4.5 0 0 1-4.5 4.5h-11a4.5 4.5 0 0 1-4.5-4.5z"/><ellipse cx="40" cy="74" rx="2.1" ry="3" fill="#A56A32" transform="rotate(25 40 74)"/>' },
+    { cc: ["#C9D6F2", "#3F4F7D", "#50618F", "#2B3760"], a: 1, x: 1, p: 7 }];
+  var loEl = $("lo"), loRoomsEl = $("lo-rooms"), loFeedEl = $("lo-feed"), loCard = $("lo-card"), loInfo = $("lo-info"), loActs = $("lo-acts"), loHud = $("lo-hud"), loIn = $("lo-in"), loWipeB = $("lo-wipe");
+
+  /* --- memory --- */
+  function loNow() { var d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 6e4) / 864e5); }
+  function loFresh() { return { v: 1, n: 0, last: 0, d: [0, 0], who: {}, g: [], h: {} }; }
+  function loInt(v, a, b, d) { v = parseInt(v, 10); return isNaN(v) ? d : clamp(v, a, b); }
+  function loIds(a, n) { return Array.isArray(a) ? a.filter(function (s, i) { return typeof s === "string" && LO_ID.test(s) && a.indexOf(s) === i; }).slice(-n) : []; }
+  function loLoad() {
+    var m = null, o = loFresh(), k, j, w, x;
+    try { m = JSON.parse(localStorage.getItem(LO_KEY) || "null"); } catch (_) {}
+    if (!m || m.v !== 1 || !m.who || typeof m.who !== "object") return o;
+    o.n = loInt(m.n, 0, 99999, 0); o.last = loInt(m.last, 0, 1e7, 0);
+    if (Array.isArray(m.d)) o.d = [loInt(m.d[0], 0, 1e7, 0), loInt(m.d[1], 0, 99999, 0)];
+    for (k in m.who) {
+      w = m.who[k];
+      if (!LO_ID.test(k) || !w || typeof w !== "object" || !Array.isArray(w.s) || w.s.length !== LO_N) continue;
+      x = { s: w.s.map(function (v) { return loInt(v, -2, 2, 0); }), a: {}, src: {}, log: [], m: loInt(w.m, -2, 2, 0), v: [0, 0] };
+      if (w.a && typeof w.a === "object") for (j in w.a) if (LO_ID.test(j)) x.a[j] = loInt(w.a[j], -3, 5, 0);
+      if (w.src && typeof w.src === "object") for (j in w.src) if (/^[0-7]$/.test(j)) x.src[j] = loIds(w.src[j], 5);
+      if (Array.isArray(w.log)) x.log = w.log.filter(function (e) { return Array.isArray(e) && e.length >= 4; }).slice(-30).map(function (e) {
+        return [loInt(e[0], 0, 1e7, 0), loInt(e[1], 0, 6, 0), typeof e[2] === "string" && LO_ID.test(e[2]) ? e[2] : "", typeof e[3] === "string" ? e[3].slice(0, 40) : loInt(e[3], 0, LO_N - 1, 0), loInt(e[4], -1, 1, 0)];
+      });
+      if (Array.isArray(w.v)) x.v = [loInt(w.v[0], 0, 9999, 0), loInt(w.v[1], 0, 9999, 0)];
+      if (typeof w.f === "number" && w.f === w.f) x.f = clamp(w.f, 0, 100);
+      o.who[k] = x;
+    }
+    if (Array.isArray(m.g)) o.g = m.g.filter(function (e) { return e && typeof e.t === "string" && e.t; }).slice(-6).map(function (e) {
+      return { t: e.t.replace(/\s+/g, " ").slice(0, 40), k: loInt(e.k, 0, 5, 5), d: loInt(e.d, 0, 1e7, 0), h: loIds(e.h, 12) };
+    });
+    if (m.h && typeof m.h === "object") for (k in m.h) if (/^b[0-9a-z]{1,10}$/.test(k)) o.h[k] = loIds(m.h[k], 12);
+    return o;
+  }
+  function loFlush() {
+    var m = lo.mem, o, k;
+    clearTimeout(lo.st);
+    if (!m) return;
+    of.list.forEach(function (r) { if (r.npc >= 0 || r.me) loM(r).f = Math.round(r.f); });
+    o = { v: 1, n: m.n, last: m.last, d: m.d, g: m.g, h: m.h, who: {} };
+    for (k in m.who) if (LO_ID.test(k)) o.who[k] = m.who[k];
+    try { localStorage.setItem(LO_KEY, JSON.stringify(o)); } catch (_) {}
+  }
+  function loSave() { clearTimeout(lo.st); lo.st = setTimeout(loFlush, 500); }
+  function loId(r) { return typeof r === "string" ? r : r.id || (r.id = r.me ? "me" : r.host >= 0 ? "h" + r.host : r.npc >= 0 ? "n" + r.npc : "g" + (++lo.gseq)); }
+  function loP(r) { return r.o.p; }
+  function loM(r) {
+    var id = loId(r), w = lo.mem.who[id];
+    if (!w) w = lo.mem.who[id] = { s: (LO_BASE[loP(r)] || LO_BASE[5]).slice(), a: {}, src: {}, log: [], m: 0, v: [0, 0] };
+    return w;
+  }
+  function loAff(a, b) { return loM(a).a[loId(b)] || 0; }
+  function loRel(a, b, n) { var m = loM(a), id = loId(b); m.a[id] = clamp((m.a[id] || 0) + n, -3, 5); }
+  function loMood(r, n) { var m = loM(r); if (n > 0 && m.m >= 1 && Math.random() < .6) return; m.m = clamp(m.m + n, -2, 2); }   /* good moods build slowly */
+  function loLog(r, kind, who, x, dir) { var m = loM(r); m.log.push([lo.day, kind, who ? loId(who) : "", x, dir || 0]); if (m.log.length > 12) m.log.shift(); }
+  function loPrev(m, id, t) { for (var i = m.log.length - 1; i >= 0; i--) { var e = m.log[i]; if (e[2] === id && e[3] === t && (e[1] === 0 || e[1] === 5)) return e; } return null; }
+  function loNote(h, r, t, dir) {
+    var m = loM(h), id = loId(r), i, e;
+    for (i = m.log.length - 1; i >= 0; i--) { e = m.log[i]; if (e[1] === 6 && e[2] === id && e[3] === t) { if (e[4] === dir) return; m.log.splice(i, 1); break; } }
+    m.log.push([lo.day, 6, id, t, dir]);
+    if (m.log.length > 30) m.log.shift();
+  }
+  function loWho(id) {
+    var c = id.charAt(0), i = +id.slice(1), g;
+    if (id === "me") return of.me ? of.me.name : T("loGuest");
+    if (id === "you") return T("loGuest");
+    if (c === "n") return T("ofNames")[i] || T("loSomeone");
+    if (c === "h") return T("loHosts")[i] || T("loSomeone");
+    g = of.list.filter(function (x) { return x.id === id; })[0];
+    return g ? g.name : T("loSomeone");
+  }
+  function loC(t, dir) { return (dir < 0 ? T("loNot") : "") + T("loQ")[0] + T("loTopics")[t] + T("loQ")[1]; }
+  function loZh(n) { var d = "零一二三四五六七八九"; return n === 2 ? "兩" : n < 10 ? d.charAt(n) : n < 20 ? "十" + (n % 10 ? d.charAt(n % 10) : "") : n < 100 ? d.charAt(Math.floor(n / 10)) + "十" + (n % 10 ? d.charAt(n % 10) : "") : " " + n + " "; }
+  function loAgo(day, cb) { var n = lo.day - day, a = T(cb ? "loAgoCb" : "loAgo"); return n <= 0 ? a[0] : n === 1 ? a[1] : a[2].replace("{n}", lang() === "en" ? n : loZh(n)); }
+  function loFmt(s, o, t) { return s.replace("{n}", o ? rName(o) : "").replace("{c}", T("loTopics")[t]); }
+  function loV(x) { return Array.isArray(x) ? pick(x) : x; }
+  function loTagOf(r) { var p = loP(r); return p > 0 && p < 6 ? (lang() === "en" ? " " : "") + T("ofTag")[p] : ""; }
+
+  /* --- rooms and seats --- */
+  function loGuests(k) { return of.list.filter(function (r) { return r.loc === k; }); }
+  function loShown(k) { return lo.vis && lo.rooms[k].el.offsetParent !== null; }
+  function loFree(k) { var f = lo.rooms[k].seats.filter(function (s) { return !s.r; }); return f.length ? pick(f) : null; }
+  function loSeatPaint(seat) {
+    var r = seat.r, cup = seat.querySelector(".lo-cup");
+    seat.classList.toggle("on", !!r); seat.classList.toggle("sel", !!r && lo.sel === r);
+    if (!r) { seat.removeAttribute("tabindex"); seat.removeAttribute("role"); seat.removeAttribute("aria-label"); return; }
+    seat.tabIndex = 0; seat.setAttribute("role", "button");
+    seat.setAttribute("aria-label", rName(r) + ", " + T("loP")[loP(r)]);
+    seat.querySelector(".lo-nm").textContent = rName(r) + (r.me ? T("ofYou") : "");
+    if (cup.getAttribute("data-k") !== String(r.loc)) { cup.innerHTML = r.loc === 1 ? LO_CUP : LO_GLASS; cup.setAttribute("data-k", r.loc); }
+    cup.style.color = (r.o.cc || OC[r.o.c] || OC[0])[1];
+  }
+  function loSeatsPaint() { [1, 2].forEach(function (k) { [lo.rooms[k].host].concat(lo.rooms[k].seats).forEach(loSeatPaint); }); }
+  function loCount() { [1, 2].forEach(function (k) { lo.rooms[k].tab.querySelector("b").textContent = loGuests(k).length; }); }
+  function loGo(r, k) {
+    var from = r.loc || 0, seat = null, old = r.seat, el = r.el;
+    if (from === k) return 0;
+    if (k) { seat = loFree(k); if (!seat) return -1; }
+    clearTimeout(r.t); r.say.hidden = true; el.classList.remove("talk", "tagged"); el.removeAttribute("data-mood");
+    if (old) { old.r = null; r.seat = null; }
+    r.loc = k; r.stay = 0; r.small = 0; r.mir = 0;
+    if (seat) { seat.r = r; r.seat = seat; }
+    if (lo.sel === r && !k) lo.sel = null;
+    if (!k) r.back = Date.now();
+    function land() {
+      if (old) loSeatPaint(old);
+      if (seat) { seat.insertBefore(el, seat.firstChild); loSeatPaint(seat); } else r.desk.querySelector(".dk-seat").append(el);
+      ofDesk(r); loCount(); ofBar(); loBar(); loCardPaint();
+    }
+    ofDesk(r);
+    if (reduce) { land(); return 0; }
+    el.classList.add("lo-out");
+    setTimeout(function () {
+      land();
+      el.classList.remove("lo-out");
+      el.style.setProperty("--lx", (k === 1 ? 46 : -46) + "px");
+      el.classList.toggle("flip", k === 1);
+      el.classList.add("lo-in", "walk");
+      setTimeout(function () { el.classList.remove("lo-in", "walk", "flip"); }, 640);
+    }, 300);
+    return 960;
+  }
+
+  /* --- feed, hud, playback --- */
+  function loFeedAdd(k, r, text, name) {
+    lo.feed.push({ k: k, n: name || (r ? rName(r) + (r.me ? T("ofYou") : "") : ""), c: r ? (r.o.cc || OC[r.o.c] || OC[0])[1] : "", t: text });
+    if (lo.feed.length > 5) lo.feed.shift();
+    loFeedPaint();
+  }
+  function loFeedPaint() {
+    loFeedEl.textContent = "";
+    lo.feed.forEach(function (f) {
+      var p = document.createElement("p"), rm = document.createElement("span"), tx = document.createElement("span"), w, i;
+      rm.className = "rm" + (f.k === 2 ? " b" : ""); rm.textContent = T("loTab")[f.k - 1];
+      p.append(rm);
+      if (f.n) { w = document.createElement("span"); w.className = "who"; if (f.c) { i = document.createElement("i"); i.style.background = f.c; w.append(i); } w.append(f.n); p.append(w); }
+      tx.className = "tx"; tx.textContent = f.t; p.append(tx);
+      loFeedEl.append(p);
+    });
+  }
+  function loHudPaint() {
+    var m = lo.mem.g.length, k;
+    for (k in lo.mem.who) m += lo.mem.who[k].log.length;
+    loHud.textContent = T("loHud").replace("{s}", lo.mem.d[1]).replace("{m}", m).replace("{v}", lo.mem.n);
+  }
+  function loDur(t) { return clamp(1300 + t.length * (lang() === "en" ? 36 : 80), 2200, 4800); }
+  function loPlay(k, lines, delay) {
+    var shown, i = 0, prev;
+    if (!lines || !lines.length) return;
+    if (lo.busy) { prev = lo.next; lo.next = function () { if (prev) prev(); loPlay(k, lines, delay); }; return; }
+    lo.busy = true; shown = loShown(k);
+    function next() {
+      var L, ms, f;
+      if (i >= lines.length) {
+        lo.busy = false; lo.rest = Date.now() + 1200 + Math.random() * 3200; loSave(); loCardPaint(); loHudPaint();
+        if (lo.next) { f = lo.next; lo.next = null; f(); }
+        loBar();
+        return;
+      }
+      L = lines[i++]; ms = loDur(L.text);
+      if (L.fx) L.fx();
+      loFeedAdd(k, L.r, L.text, L.name);
+      lo.mem.d[1]++;
+      if (L.r && shown && L.r.loc === k) ofTalk(L.r, L.text, L.mood, ms);
+      loHudPaint();
+      setTimeout(next, shown ? ms + 260 : 650);
+    }
+    setTimeout(next, delay || 0);
+  }
+
+  /* --- how one mind moves another --- */
+  function loPush(b, a, t, dir) {
+    var mb = loM(b), s = mb.s[t], p = loP(b), aff = loAff(b, a), ida = loId(a), src, step, ns;
+    if (b.host >= 0) return "host";
+    src = mb.src[t] || (mb.src[t] = []);
+    if (src.indexOf(ida) < 0) { src.push(ida); if (src.length > 5) src.shift(); }
+    if (s * dir >= 2) return "yes";
+    if (p === 2 && LO_FAITH[t] && dir > 0 && aff < 3) return "no";             /* the fan will not hear a word against God */
+    if (s * dir <= -2 && p !== 2 && p !== 5) return "no";
+    if (p === 0) step = Math.random() < .8 ? 1 : 0;                              /* curious: easily nudged */
+    else if (p === 1) step = src.length >= 2 ? 1 : 0;                            /* skeptic: needs a second source */
+    else if (p === 2) step = 2;                                                  /* fan: believes at once */
+    else if (p === 3) step = Math.random() < .5 ? 1 : 0;                         /* chill: drifts, never far */
+    else if (p === 4) step = aff >= 2 ? 1 : Math.random() < .4 ? -1 : Math.random() < .3 ? 1 : 0;        /* snarky: contrary unless fond of you */
+    else if (p === 5) step = aff >= 1 ? 2 : 0;                                   /* shy: follows only those they trust */
+    else step = Math.random() < .5 ? 1 : 0;
+    if (a.o && loP(a) === 2 && p !== 1 && step >= 0 && step < 2 && Math.random() < .5) step++;
+    if (a.o && loP(a) === 5 && step > 1) step = 1;
+    ns = clamp(s + dir * step, -2, 2);
+    if (p === 3) ns = clamp(ns, -1, 1);
+    if (ns === s) return step < 0 ? "no" : s * dir > 0 ? "yes" : "unsure";
+    mb.s[t] = ns;
+    if (LO_FAITH[t] && typeof b.f === "number") b.f = clamp(b.f + LO_FAITH[t] * (ns - s), 0, 100);
+    return (ns - s) * dir > 0 ? "moved" : "no";
+  }
+  function loSig(a, b, t) { return loId(a) + ">" + loId(b) + ":" + t; }
+  function loFresh1(sig) { if (lo.recent.indexOf(sig) >= 0) return false; lo.recent.push(sig); if (lo.recent.length > 18) lo.recent.shift(); return true; }
+  function loTopic(a, b) {
+    var ma = loM(a), c = [], t;
+    for (t = 0; t < LO_N; t++) if (!(a.npc >= 0 && LO_ABOUT[t] === a.npc)) c.push([t, Math.abs(ma.s[t]) + Math.random() * 2.2 - (b && lo.recent.indexOf(loSig(a, b, t)) >= 0 ? 6 : 0)]);
+    c.sort(function (x, y) { return y[1] - x[1]; });
+    return c[0][0];
+  }
+  function loPartner(a, g) {
+    var c = g.filter(function (x) { return x !== a; });
+    if (loP(a) === 5) c.sort(function (x, y) { return loAff(a, y) - loAff(a, x); });
+    return loP(a) === 5 ? c[0] : pick(c);
+  }
+  function loCite(h, a, t) {
+    /* the host passes on what someone else said about t; the asker weighs it like any other source */
+    var m = loM(h), ida = loId(a), e = null, i, out;
+    for (i = m.log.length - 1; i >= 0; i--) if (m.log[i][1] === 6 && m.log[i][3] === t && m.log[i][2] !== ida) { e = m.log[i]; break; }
+    if (!e) return null;
+    out = loPush(a, e[2], t, e[4]);
+    loLog(a, out === "moved" ? 5 : 0, e[2], t, e[4]);
+    return [
+      { r: h, text: T("loHostTold").replace("{w}", loWho(e[2])).replace("{d}", loAgo(e[0], 1)).replace("{c}", loC(t, e[4])), mood: "happy" },
+      { r: a, text: loV(T(loOutKey(out))[loP(a)]), mood: out === "no" ? "sus" : out === "moved" ? "happy" : "wow" }];
+  }
+  function loOutKey(out) { return out === "yes" ? "loYes" : out === "moved" ? "loMoved" : out === "no" ? "loNo" : "loUnsure"; }
+  function loPair(k, a, b, t) {
+    var ma = loM(a), mb = loM(b), pa = loP(a), pb = loP(b), sa = ma.s[t], dir = sa > 0 ? 1 : sa < 0 ? -1 : 0, h = lo.hosts[k - 1], lines = [], prev, out, sb, db;
+    function say(r, text, mood) { if (text) lines.push({ r: r, text: text, mood: mood }); }
+    a.stay = (a.stay || 0) + 1; b.stay = (b.stay || 0) + 1;
+    [ma, mb].forEach(function (m) { if (m.m && Math.random() < .15) m.m += m.m > 0 ? -1 : 1; });
+    if (!dir) {
+      say(a, loFmt(T("loAsk")[pa], b, t), "wow");
+      if (b.npc >= 0 && LO_ABOUT[t] === b.npc) { say(b, T("loSelf")[t], b.npc === 5 ? "wow" : "sus"); return lines; }
+      if (b.host >= 0) { prev = loCite(b, a, t); if (prev) return lines.concat(prev); say(b, pick(T("loHostAns")[b.host]), "happy"); return lines; }
+      sb = mb.s[t]; db = sb > 0 ? 1 : sb < 0 ? -1 : 0;
+      say(b, loV(T(db > 0 ? "loAnsY" : db < 0 ? "loAnsN" : "loAns0")[pb]), db ? "happy" : "sus");
+      if (!db) return lines;
+      loNote(h, b, t, db);
+      if (a.host >= 0) return lines;
+      out = loPush(a, b, t, db);
+      loLog(a, out === "moved" ? 5 : 0, b, t, db);
+      if (out === "moved") { say(a, loV(T("loMoved")[pa]), pa === 2 ? "love" : "happy"); loRel(a, b, 1); loRel(b, a, 1); loMood(a, 1); }
+      return lines;
+    }
+    say(a, loFmt(T(dir > 0 ? "loTell" : "loDeny")[pa], b, t), pa === 2 ? (dir > 0 ? "love" : "wow") : dir > 0 ? "happy" : "sus");
+    loNote(h, a, t, dir);
+    if (b.host >= 0) { say(b, pick(T("loHostRe")[b.host]), "happy"); return lines; }
+    if (b.npc >= 0 && LO_ABOUT[t] === b.npc) {
+      say(b, T("loSelf")[t], b.npc === 5 ? "wow" : "sus");
+      if (b.npc === 5) { loRel(b, a, -1); loMood(b, -1); }
+      return lines;
+    }
+    prev = loPrev(mb, loId(a), t);
+    out = loPush(b, a, t, dir);
+    if (prev && prev[4] === -dir) {
+      say(b, T("loFlip")[pb].replace("{d}", loAgo(prev[0], 1)), "sus");
+      say(a, T("loChanged") + loTagOf(a), "happy");
+    } else if (prev && prev[4] === dir && prev[0] < lo.day && Math.random() < .55) {
+      say(b, T("loSame")[pb].replace("{d}", loAgo(prev[0], 1)), pb === 4 ? "sus" : "happy");
+    } else {
+      say(b, loV(T(loOutKey(out))[pb]), out === "no" ? "sus" : out === "unsure" ? (pb === 1 || pb === 4 ? "sus" : "wow") : pb === 2 ? "love" : "happy");
+    }
+    if (out === "unsure" && pb === 5 && Math.random() < .4) loRel(b, a, 1);          /* the shy one warms up slowly to whoever keeps talking to them */
+    loLog(b, out === "moved" ? 5 : 0, a, t, dir);
+    if (out === "yes" || out === "moved") { loLog(a, 1, b, t, 0); loRel(a, b, 1); loRel(b, a, 1); loMood(a, 1); loMood(b, 1); }
+    else if (out === "no") { loLog(a, 2, b, t, 0); loRel(a, b, -1); if (pb !== 4) loRel(b, a, -1); loMood(a, -1); loMood(b, pb === 4 ? 1 : -1); }
+    if (k === 2 && (out === "no" || out === "unsure") && Math.random() < .4) {
+      say(h, loV(T("loUnsure")[7]), "sus");
+      [a, b].forEach(function (r) { var m = loM(r), s = m.s[t]; if (loP(r) !== 2 && s) m.s[t] = s > 0 ? s - 1 : s + 1; });
+    } else if (k === 1 && out === "no" && Math.random() < .4) { say(h, loV(T("loUnsure")[6]), "happy"); loMood(a, 1); loMood(b, 1); }
+    return lines;
+  }
+  function loHostEv(k, b) {
+    var h = lo.hosts[k - 1], mh = loM(h), mb = loM(b), pb = loP(b), id = loId(b), lines = [], c = [], i, e, t, s, d, old;
+    function say(r, text, mood) { if (text) lines.push({ r: r, text: text, mood: mood }); }
+    b.stay = (b.stay || 0) + 1;
+    if (k === 1) {
+      for (i = 0; i < mh.log.length; i++) { e = mh.log[i]; if (e[1] === 6 && e[2] === id && !(b.npc >= 0 && LO_ABOUT[e[3]] === b.npc)) c.push(e); }
+      /* worth asking again only if it was said on an earlier day, or if their view has moved since */
+      old = c.filter(function (x) { var v = mb.s[x[3]]; return x[0] < lo.day || (v > 0 ? 1 : v < 0 ? -1 : 0) !== x[4]; });
+      e = old.length && !b.mir ? pick(old) : null;
+      if (e) {
+        b.mir = 1;
+        t = e[3]; s = mb.s[t]; d = s > 0 ? 1 : s < 0 ? -1 : 0;
+        say(h, T("loMirror").replace("{n}", rName(b)).replace("{d}", loAgo(e[0], 1)).replace("{c}", loC(t, e[4])), "happy");
+        if (d === e[4]) { say(b, T("loStill") + loTagOf(b), "happy"); say(h, T("loMirrorY"), "happy"); e[0] = lo.day; }
+        else {
+          say(b, T("loChanged") + loTagOf(b), "wow"); say(h, T("loMirrorN"), "love");
+          if (d) { e[0] = lo.day; e[4] = d; } else mh.log.splice(mh.log.indexOf(e), 1);
+        }
+        loMood(b, 1); loRel(b, h, 1);
+        return lines;
+      }
+    } else {
+      for (t = 0; t < LO_N; t++) {
+        s = mb.s[t]; if (!s) continue; d = s > 0 ? 1 : -1;
+        if (lo.did["c" + id + t]) continue;
+        for (i = mh.log.length - 1; i >= 0; i--) { e = mh.log[i]; if (e[1] === 6 && e[3] === t && e[2] !== id && e[4] === -d) { c.push([t, d, e]); break; } }
+      }
+      if (c.length && Math.random() < .75) {
+        e = pick(c); t = e[0]; d = e[1]; s = mb.s[t]; lo.did["c" + id + t] = 1;
+        say(h, T("loCounter").replace("{n}", rName(b)).replace("{c}", loC(t, d)).replace("{w}", loWho(e[2][2])).replace("{d}", loAgo(e[2][0], 1)), "sus");
+        say(b, T("loDoubt")[pb], pb === 2 ? "dizzy" : pb === 1 ? "happy" : "wow");
+        if (pb !== 2) {
+          mb.s[t] = s > 0 ? s - 1 : s + 1;
+          if (LO_FAITH[t] && typeof b.f === "number") b.f = clamp(b.f + LO_FAITH[t] * (mb.s[t] - s), 0, 100);
+        }
+        loLog(b, 0, e[2][2], t, -d);
+        return lines;
+      }
+    }
+    if (b.small) return null;                                                    /* small talk once per visit */
+    b.small = 1;
+    say(h, T("loHostSmall")[k - 1].replace("{n}", rName(b)), "happy");
+    if (k === 1) { say(b, loV(T("loSmall")[pb]), pb === 4 ? "sus" : "happy"); loMood(b, 1); loRel(b, h, 1); return lines; }
+    t = loTopic(b, h); loFresh1(loSig(b, h, t));
+    return lines.concat(loPair(k, b, h, t));
+  }
+
+  /* --- what real people say --- */
+  function loKind(t) {
+    var god = /神|教主|god|guru|divine/i.test(t), neg = /不是|不信|別信|騙|假的|語言模型|not |isn.?t|fake|no god/i.test(t);
+    if ((god && neg) || /查證|來源|出處|\bsource|fact.?check|別信|不要信/i.test(t)) return 1;
+    if (god) return 2;
+    if (/爛|笨|蠢|討厭|醜|滾|廢物|白痴|智障|hate|stupid|dumb|ugly|suck|idiot|shut up/i.test(t)) return 4;
+    if (/謝|讚|棒|喜歡|愛|可愛|加油|辛苦|厲害|好看|thank|love you|love it|love this|cute|awesome|adorable|good job|well done|you.{0,12}(great|nice|kind|sweet|lovely)/i.test(t)) return 3;
+    if (/[?？]|嗎|為什麼|怎麼|為何|\bwhy\b|\bhow\b|\bwhat\b/i.test(t)) return 0;
+    return 5;
+  }
+  function loGMood(kind, p) { return kind === 3 ? "love" : kind === 4 ? (p === 4 ? "sus" : p === 5 ? "sleep" : "wow") : kind === 2 ? (p === 2 ? "love" : "sus") : kind === 1 ? (p === 1 ? "happy" : "wow") : "happy"; }
+  function loFeel(r, kind, half) {
+    var p = loP(r);
+    if (r.host >= 0) return;
+    if (kind === 1) { if (typeof r.f === "number") r.f = clamp(r.f - (p === 2 ? 3 : half ? 4 : 8), 0, 100); if (p === 1) loMood(r, 1); }
+    else if (kind === 2) { if (typeof r.f === "number") r.f = clamp(r.f + (p === 1 ? 0 : half ? 3 : 6), 0, 100); if (p === 2) loMood(r, 1); }
+    else if (kind === 3) loMood(r, 1);
+    else if (kind === 4) { if (p !== 3 && p !== 4) loMood(r, -1); }
+    else if (kind === 0 && p === 0) loMood(r, 1);
+  }
+  function loMsgs() { return lo.mem.g.concat(lo.board); }
+  function loHeard(m) { return m.b ? lo.mem.h[m.key] || (lo.mem.h[m.key] = []) : m.h; }
+  function loRetellEv(k, a, b) {
+    var ida = loId(a), idb = loId(b), pa = loP(a), pb = loP(b), c, m, h;
+    if (pa > 5 || pb > 5) return null;
+    c = loMsgs().filter(function (x) { var hh = loHeard(x); return (x.b || hh.indexOf(ida) >= 0) && hh.indexOf(idb) < 0; });
+    if (!c.length) return null;
+    m = pick(c); h = loHeard(m);
+    if (h.indexOf(ida) < 0) h.push(ida);
+    h.push(idb);
+    if (h.length > 12) h.splice(0, h.length - 12);
+    a.stay = (a.stay || 0) + 1; b.stay = (b.stay || 0) + 1;
+    loFeel(b, m.k, true); loLog(b, 4, a, m.t, 0);
+    return [
+      { r: a, text: T("loRetell")[pa].replace("{n}", rName(b)).replace("{src}", T("loSrc")[m.b ? 1 : 0]).replace("{g}", m.t), mood: pa === 2 ? "love" : "happy" },
+      { r: b, text: T("loG")[m.k][pb].replace("{g}", m.t), mood: loGMood(m.k, pb), fx: ofHudPaint }];
+  }
+  function loTreatEv(k, a, b) {
+    a.stay = (a.stay || 0) + 1; b.stay = (b.stay || 0) + 1;
+    loRel(b, a, 2); loRel(a, b, 1); loMood(b, 1); loLog(b, 3, a, 0, 0);
+    return [
+      { r: a, text: T("loTreat").replace("{n}", rName(b)), mood: "happy", fx: function () {
+        var c = b.seat && b.seat.querySelector(".lo-cup");
+        ofCoins(a, -2);
+        if (c) { c.classList.remove("pop"); void c.offsetWidth; c.classList.add("pop"); }
+      } },
+      { r: b, text: T("ofThx")[loP(b)], mood: "love" }];
+  }
+  function loSayGuest(raw) {
+    var text = String(raw || "").replace(/\s+/g, " ").trim().slice(0, 40), k = lo.on, me = of.me, kind, msg, g, sp, lines = [];
+    if (!text) return;
+    if (LO_CARE.test(text)) { lo.note = T("loCare"); loBar(); return; }
+    kind = loKind(text);
+    msg = { t: text, k: kind, d: lo.day, h: [] };
+    lo.mem.g.push(msg); if (lo.mem.g.length > 6) lo.mem.g.shift();
+    sp = me && me.loc === k ? me : null;
+    lines.push({ r: sp, name: sp ? "" : T("loGuest") + T("ofYou"), text: text, mood: "happy" });
+    g = loGuests(k).filter(function (x) { return x !== me; }).sort(function () { return Math.random() - .5; });
+    g.forEach(function (r, i) {
+      msg.h.push(loId(r));
+      loFeel(r, kind, false); loLog(r, 4, null, text, 0);
+      if (kind === 3) loRel(r, "you", 1); else if (kind === 4 && loP(r) !== 3) loRel(r, "you", -1);
+      if (i < 2) lines.push({ r: r, text: T("loG")[kind][loP(r)].replace("{g}", text), mood: loGMood(kind, loP(r)) });
+    });
+    msg.h.push(loId(lo.hosts[k - 1]));
+    lines.push({ r: lo.hosts[k - 1], text: loV(T("loGuestHost")[k - 1]), mood: "happy" });
+    ofHudPaint();
+    loPlay(k, lines);
+  }
+
+  /* --- who comes and goes --- */
+  function loArrive(r, k) {
+    var ms = loGo(r, k), h, m, usual;
+    if (ms < 0) return false;
+    h = lo.hosts[k - 1]; m = loM(r); usual = m.v[k - 1] >= 2; m.v[k - 1]++;
+    loFeedAdd(k, null, T("loFeedIn").replace("{a}", rName(r)));
+    loPlay(k, [
+      { r: h, text: T("loHi")[k - 1][usual ? 1 : 0].replace("{n}", rName(r)), mood: "happy" },
+      { r: r, text: usual ? T("loUsual") + loTagOf(r) : T("loOrder")[loP(r)], mood: "happy" }], ms + 150);
+    return true;
+  }
+  function loFlow() {
+    var k, g, r, pool, ks, can;
+    function npcs(j) { return loGuests(j).filter(function (x) { return !x.me; }).length; }
+    pool = of.list.filter(function (x) { return !x.loc && !x.me && x.el.parentNode === x.desk.firstChild; });
+    can = pool.length > 3;
+    pool = pool.filter(function (x) { return Date.now() - (x.back || 0) > 50000; });   /* just got back: stays at the desk a while */
+    if (!pool.length) can = false;
+    if (can && of.busy) { can = false; lo.want = 1; }                                 /* the office is mid-scene: slip out as soon as it ends */
+    ks = [1, 2].filter(function (j) { return !npcs(j) && loFree(j); });                 /* an empty room fills first */
+    if (can && ks.length) return loArrive(pick(pool), pick(ks));
+    for (k = 1; k <= 2; k++) {
+      g = loGuests(k).filter(function (x) { return !x.me && (x.stay || 0) >= 5; });
+      if (g.length && Math.random() < .55) {
+        r = pick(g);
+        if (k === 1 && Math.random() < .35 && npcs(2) < 2 && loFree(2)) { loFeedAdd(1, null, T("loFeedHop").replace("{a}", rName(r))); loArrive(r, 2); }
+        else { loFeedAdd(k, null, T("loFeedOut").replace("{a}", rName(r))); loGo(r, 0); }
+        lo.want = 1;                                                                    /* someone else may take the empty seat */
+        return true;
+      }
+    }
+    ks = [1, 2].filter(function (j) { return npcs(j) < 2 && loFree(j); });
+    if (!can || !ks.length || Math.random() < .3) return false;
+    ks.sort(function (x, y) { return npcs(x) - npcs(y); });
+    return loArrive(pick(pool), ks[0]);
+  }
+  function loEvent(k) {
+    var g = loGuests(k), h = lo.hosts[k - 1], i, x, a, b, t, lines = null;
+    if (!g.length) return;
+    for (i = 0; i < 6 && !lines; i++) {
+      x = Math.random();
+      if (g.length >= 2 && x < .58) {
+        a = pick(g.filter(function (y) { return y !== lo.lastA; })) || pick(g); b = loPartner(a, g);
+        if (Math.random() < .3) lines = loRetellEv(k, a, b);
+        if (!lines && Math.random() < .12 && a.k >= 2 && !lo.did["t" + loId(a) + loId(b)]) { lo.did["t" + loId(a) + loId(b)] = 1; lines = loTreatEv(k, a, b); }
+        if (!lines) { t = loTopic(a, b); if (loFresh1(loSig(a, b, t))) lines = loPair(k, a, b, t); }
+      } else if (x < .8) lines = loHostEv(k, pick(g));
+      else {
+        a = pick(g);
+        if (Math.random() < .55) { t = loTopic(a, h); if (loFresh1(loSig(a, h, t))) lines = loPair(k, a, h, t); }
+        else { t = loTopic(h, a); if (loFresh1(loSig(h, a, t))) lines = loPair(k, h, a, t); }
+      }
+    }
+    if (lines) { lo.lastA = lines[0].r; loPlay(k, lines); }
+  }
+  function loTick() {
+    var ks, vis;
+    if (!lo.ready || (!lo.vis && !of.vis) || lo.busy || document.hidden || of.draft || Date.now() < lo.rest) return;
+    if (Math.random() < .34 && loFlow()) return;
+    ks = [1, 2].filter(function (k) { return loGuests(k).length; });
+    if (!ks.length) { loFlow(); return; }
+    vis = ks.filter(loShown);
+    loEvent(vis.length && Math.random() < .82 ? pick(vis) : pick(ks));
+  }
+
+  /* --- the visitor's own moves --- */
+  function loAct(fn) {
+    lo.menu = ""; lo.note = "";
+    if (lo.busy) { lo.next = fn; loBar(); loInfo.textContent = T("loWait"); return; }
+    fn(); loBar();
+  }
+  function loMeGo(k) {
+    loAct(function () {
+      function go() {
+        var me = of.me;
+        if (!me || (me.loc || 0) === k) return;
+        if (!k) { loFeedAdd(me.loc, null, T("loFeedOut").replace("{a}", rName(me))); loGo(me, 0); return; }
+        if (!loArrive(me, k)) toast(T("loFull")); else loOn(k, true);
+      }
+      if (!of.busy) { go(); return; }
+      loInfo.textContent = T("loWait");
+      var iv = setInterval(function () { if (!of.busy) { clearInterval(iv); go(); } }, 200);
+    });
+  }
+  function loMeTell(s, t, dir) {
+    loAct(function () {
+      var me = of.me;
+      if (!me || !s.loc || me.loc !== s.loc) return;
+      loM(me).s[t] = dir * 2;
+      loPlay(me.loc, loPair(me.loc, me, s, t));
+    });
+  }
+  function loMeAsk(s) {
+    loAct(function () {
+      var me = of.me, k = s.loc, m, e = null, i;
+      if (!me || !k || me.loc !== k) return;
+      if (!(s.host >= 0)) { loPlay(k, loPair(k, s, me, loTopic(s, me))); return; }
+      m = loM(s);
+      for (i = m.log.length - 1; i >= 0; i--) if (m.log[i][1] === 6 && m.log[i][2] !== "me") { e = m.log[i]; break; }
+      loPlay(k, e ? loCite(s, me, e[3]) : [{ r: s, text: T("loHostNone"), mood: "happy" }]);
+    });
+  }
+  function loMeTreat(s) {
+    loAct(function () {
+      var me = of.me;
+      if (!me || !s.loc || me.loc !== s.loc) return;
+      if (me.k < 2) { toast(T("loBroke")); return; }
+      loPlay(me.loc, loTreatEv(me.loc, me, s));
+    });
+  }
+  function loPick3(s) {
+    var c = [], t;
+    for (t = 0; t < LO_N; t++) c.push(t);
+    return c.sort(function () { return Math.random() - .5; }).slice(0, 3);
+  }
+
+  /* --- selection, card, action bar --- */
+  function loEln(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+  function loBtn(text, fn, go) { var b = loEln("button", "mini" + (go ? " go" : ""), text); b.type = "button"; b.addEventListener("click", fn); return b; }
+  function loLogText(e) {
+    return (T("loLog")[e[1]] || "").replace("{w}", e[2] ? loWho(e[2]) : T("loGuest")).replace("{c}", typeof e[3] === "number" ? loC(e[3], e[1] === 1 || e[1] === 2 ? 0 : e[4]) : "").replace("{g}", typeof e[3] === "string" ? e[3] : "");
+  }
+  function loCardPaint() {
+    var r = lo.sel, m, pv, ch, cb, sec, box, list, ids, x, t, i;
+    if (!r || !r.loc) { loCard.hidden = true; loCard.textContent = ""; return; }
+    m = loM(r);
+    loCard.textContent = ""; loCard.hidden = false;
+    pv = loEln("div", "lo-cpv pt"); pv.innerHTML = resSvg(r.o); pv.setAttribute("aria-hidden", "true");
+    ch = loEln("div", "lo-ch");
+    ch.append(loEln("span", "", rName(r) + (r.me ? T("ofYou") : "")), loEln("small", "", T("loP")[loP(r)] + (r.host >= 0 ? "" : (lang() === "en" ? " · " : "｜") + T("loMood")[m.m + 2])));
+    x = loEln("button", "lo-cx", "×"); x.type = "button"; x.setAttribute("aria-label", T("loClose"));
+    x.addEventListener("click", function () { loSelect(null); });
+    ch.append(x);
+    cb = loEln("div", "lo-cb");
+    sec = loEln("div"); sec.append(loEln("h4", "", T("loCardOp")));
+    list = [];
+    for (t = 0; t < LO_N; t++) if (m.s[t] && !(r.npc >= 0 && LO_ABOUT[t] === r.npc)) list.push(t);
+    list.sort(function (a, b) { return Math.abs(m.s[b]) - Math.abs(m.s[a]); });
+    if (r.host >= 0) sec.append(loEln("p", "none", T("loHostD")[r.host]));
+    else if (!list.length) sec.append(loEln("p", "none", T("loNoOp")));
+    else {
+      box = loEln("div", "lo-ops");
+      list.slice(0, 4).forEach(function (t) {
+        var row = loEln("div", "lo-op"), st = loEln("span", "st"), pp = loEln("span", "lo-pips" + (m.s[t] < 0 ? " neg" : "")), n = (m.src[t] || []).length;
+        for (i = -2; i <= 2; i++) pp.append(loEln("i", i === m.s[t] ? "on" : ""));
+        st.append(pp, T("loSt")[m.s[t] + 2]);
+        row.append(loEln("span", "", T("loQ")[0] + T("loTopics")[t] + T("loQ")[1]), st);
+        if (n) row.append(loEln("small", "", T("loSrcN").replace("{n}", n)));
+        box.append(row);
+      });
+      sec.append(box);
+    }
+    cb.append(sec);
+    sec = loEln("div"); sec.append(loEln("h4", "", T("loCardRel")));
+    ids = Object.keys(m.a).filter(function (id) { return m.a[id] && LO_ID.test(id) && (id !== "me" || of.me); }).sort(function (a, b) { return m.a[b] - m.a[a]; }).slice(0, 6);
+    if (!ids.length) sec.append(loEln("p", "none", T("loNoRel")));
+    else {
+      box = loEln("div", "lo-rel");
+      ids.forEach(function (id) {
+        var v = m.a[id], sp = loEln("span", v < 0 ? "bad" : "", loWho(id) + (id === "you" || id === "me" ? T("ofYou") : ""));
+        sp.append(loEln("b", "", v > 0 ? "♥♥♥".slice(0, Math.min(3, v)) : "✕"));
+        box.append(sp);
+      });
+      sec.append(box);
+    }
+    cb.append(sec);
+    sec = loEln("div"); sec.append(loEln("h4", "", T("loCardMem")));
+    if (!m.log.length) sec.append(loEln("p", "none", T("loNoMem")));
+    else {
+      box = loEln("ul", "lo-mem");
+      m.log.slice(-4).reverse().forEach(function (e) { var li = loEln("li"); li.append(loEln("b", "", loAgo(e[0])), loEln("span", "", loLogText(e))); box.append(li); });
+      sec.append(box);
+    }
+    if (!(r.host >= 0)) sec.append(loEln("p", "none", T("loVisits").replace("{a}", m.v[0]).replace("{b}", m.v[1])));
+    cb.append(sec);
+    loCard.append(pv, ch, cb);
+  }
+  function loBar() {
+    var s = lo.sel, me = of.me, same = !!(s && me && s !== me && s.loc && me.loc === s.loc);
+    if (!lo.ready) return;
+    loActs.textContent = "";
+    loInfo.classList.toggle("care", !!lo.note);
+    if (lo.menu === "topic" && same) {
+      loInfo.textContent = T("loPickT");
+      lo.pickT.forEach(function (t) { loActs.append(loBtn(T("loQ")[0] + T("loTopics")[t] + T("loQ")[1], function () { lo.t = t; lo.menu = "side"; loBar(); })); });
+      loActs.append(loBtn(T("ofBack"), function () { lo.menu = ""; loBar(); }));
+      return;
+    }
+    if (lo.menu === "side" && same) {
+      loInfo.textContent = T("loQ")[0] + T("loTopics")[lo.t] + T("loQ")[1];
+      loActs.append(loBtn(T("loSayY"), function () { loMeTell(s, lo.t, 1); }, true), loBtn(T("loSayN"), function () { loMeTell(s, lo.t, -1); }), loBtn(T("loSayQ"), function () { loMeTell(s, lo.t, 0); }), loBtn(T("ofBack"), function () { lo.menu = "topic"; loBar(); }));
+      return;
+    }
+    lo.menu = "";
+    loInfo.textContent = lo.note || (s && s !== me && s.loc ? (same ? T("loHintSel").replace("{n}", rName(s)) : T("loHintGo")) : T("loHint"));
+    if (s && s !== me && s.loc) {
+      if (same) {
+        loActs.append(loBtn(T("loChat"), function () { lo.pickT = loPick3(s); lo.menu = "topic"; loBar(); }, true), loBtn(T("loAskHim"), function () { loMeAsk(s); }));
+        if (!(s.host >= 0)) loActs.append(loBtn(T("loBuy"), function () { loMeTreat(s); }));
+      } else if (me) loActs.append(loBtn(T("loGo")[s.loc], function () { loMeGo(s.loc); }, true));
+      else loActs.append(loBtn(T("ofMake"), ofOpenNew, true));
+      return;
+    }
+    if (!me) { loActs.append(loBtn(T("ofMake"), ofOpenNew, true)); return; }
+    [lo.on, 3 - lo.on, 0].forEach(function (k) { if ((me.loc || 0) !== k) loActs.append(loBtn(T("loGo")[k], function () { loMeGo(k); }, k === lo.on)); });
+  }
+  function loSelect(r) {
+    lo.sel = r && lo.sel !== r ? r : null; lo.menu = ""; lo.note = "";
+    if (lo.sel && lo.sel.loc && lo.on !== lo.sel.loc) { loOn(lo.sel.loc, true); }
+    loSeatsPaint(); loCardPaint(); loBar();
+  }
+  function loOn(k, keep) {
+    var nm = T("loTab")[k - 1];
+    lo.on = k;
+    loRoomsEl.setAttribute("data-on", k);
+    [1, 2].forEach(function (j) { lo.rooms[j].tab.setAttribute("aria-selected", j === k ? "true" : "false"); lo.rooms[j].el.classList.toggle("act", j === k); });
+    loIn.placeholder = T("loPh").replace("{r}", lang() === "en" ? nm.toLowerCase() : nm);
+    if (!keep && lo.sel && lo.sel.loc !== k) loSelect(null); else loBar();
+  }
+  function loPaint() {
+    if (!lo.ready) return;
+    if (!lo.greet) { lo.greet = 1; loFeedAdd(lo.on, lo.hosts[lo.on - 1], T("loWelcome")[lo.gap < 0 ? 0 : lo.gap === 0 ? 1 : 2].replace("{n}", lo.gap)); }
+    [1, 2].forEach(function (k) { lo.rooms[k].tab.querySelector("span").textContent = T("loTab")[k - 1]; });
+    loSeatsPaint(); loCount(); loFeedPaint(); loHudPaint(); loCardPaint();
+    $("lo-send").textContent = T("loSend");
+    loWipeB.textContent = T(lo.wipe ? "loWipe2" : "loWipe");
+    loOn(lo.on, true);
+  }
+  loWipeB.addEventListener("click", function () {
+    if (!lo.wipe) { lo.wipe = 1; loWipeB.textContent = T("loWipe2"); clearTimeout(lo.wt); lo.wt = setTimeout(function () { lo.wipe = 0; loWipeB.textContent = T("loWipe"); }, 4000); return; }
+    clearTimeout(lo.wt); lo.wipe = 0;
+    try { localStorage.removeItem(LO_KEY); } catch (_) {}
+    lo.mem = loFresh(); lo.mem.n = 1; lo.mem.last = lo.day; lo.mem.d = [lo.day, 0];
+    of.list.forEach(function (r) { r.f = OFF[r.o.p]; });
+    lo.feed = []; lo.sel = null; lo.menu = ""; lo.note = "";
+    loFeedAdd(lo.on, null, T("loWiped"));
+    ofHudPaint(); loPaint(); loSave();
+  });
+  $("lo-form").addEventListener("submit", function (ev) {
+    var v = loIn.value;
+    ev.preventDefault(); loIn.value = "";
+    if (v.trim()) loAct(function () { loSayGuest(v); });
+  });
+  (function () {
+    var hr = new Date().getHours(), night = hr >= 18 || hr < 6, pool, k;
+    function hash(s) { var h = 0, i; for (i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h.toString(36); }
+    lo.mem = loLoad(); lo.day = loNow();
+    lo.gap = lo.mem.last ? lo.day - lo.mem.last : -1;
+    if (lo.gap !== 0) {
+      lo.mem.n++; lo.mem.last = lo.day;
+      /* a new day: moods settle, and rumours nobody repeated fade back toward each character's own nature */
+      if (lo.gap > 0) for (k in lo.mem.who) (function (w, base) {
+        var steps = Math.min(1, Math.floor(lo.gap / 3)), t;
+        w.m = w.m > 0 ? Math.max(0, w.m - lo.gap) : Math.min(0, w.m + lo.gap);
+        if (base && steps) for (t = 0; t < LO_N; t++) w.s[t] += clamp(base[t] - w.s[t], -steps, steps);
+      })(lo.mem.who[k], k.charAt(0) === "n" ? LO_BASE[NPC[+k.charAt(1)].p] : null);
+    }
+    if (lo.mem.d[0] !== lo.day) lo.mem.d = [lo.day, 0];
+    lo.board = [];
+    document.querySelectorAll("#board-sec .board-list > *").forEach(function (el) {
+      var q = el.querySelector(".q,.msg,blockquote,p") || el, t = (q.textContent || "").replace(/\s+/g, " ").trim();
+      if (t.length > 40) t = t.slice(0, 39) + "…";
+      if (t.length > 1 && lo.board.length < 6 && !LO_CARE.test(t)) lo.board.push({ t: t, k: loKind(t), key: "b" + hash(t), b: 1 });
+    });
+    loEl.classList.toggle("night", night);
+    [1, 2].forEach(function (k) {
+      var el = $("lo-r" + k), all = [].slice.call(el.querySelectorAll(".lo-seat"));
+      all.forEach(function (s) {
+        s.innerHTML = '<span class="lo-nm"></span><span class="lo-cup" aria-hidden="true"></span>';
+        s.addEventListener("click", function () { if (s.r) loSelect(s.r); });
+        s.addEventListener("keydown", function (ev) { if (s.r && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); loSelect(s.r); } });
+      });
+      lo.rooms[k] = { el: el, tab: $("lo-t" + k), host: all.filter(function (s) { return s.classList.contains("host"); })[0], seats: all.filter(function (s) { return !s.classList.contains("host"); }) };
+      lo.rooms[k].tab.addEventListener("click", function () { loOn(k); });
+      el.addEventListener("click", function () { if (lo.on !== k) loOn(k); });
+    });
+    LO_HOSTS.forEach(function (o, i) {
+      var e = document.createElement("div"), seat = lo.rooms[i + 1].host, r = { o: o, npc: -1, host: i, me: false, name: "", loc: i + 1, t: 0, stay: 0 };
+      e.className = "res pt"; e.innerHTML = '<div class="res-b">' + resSvg(o) + '</div><span class="res-say" hidden></span>';
+      r.el = e; r.say = e.lastChild; r.seat = seat; seat.r = r;
+      seat.insertBefore(e, seat.firstChild);
+      lo.hosts.push(r);
+    });
+    of.list.forEach(function (r) { var w = (r.npc >= 0 || r.me) && lo.mem.who[loId(r)]; if (w && typeof w.f === "number") r.f = w.f; });
+    pool = of.list.filter(function (x) { return x.npc >= 0; }).sort(function () { return Math.random() - .5; });
+    (night ? [2, 2, 1] : [1, 1, 2]).forEach(function (k, i) {
+      var r = pool[i], seat = loFree(k);
+      if (!r || !seat || pool.length - i <= 3) return;
+      r.loc = k; r.seat = seat; seat.r = r; r.stay = Math.floor(Math.random() * 2);
+      seat.insertBefore(r.el, seat.firstChild);
+      loM(r).v[k - 1]++;
+    });
+    lo.on = night ? 2 : 1; lo.ready = true;
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { lo.vis = en[0].isIntersecting; }, { rootMargin: "-60px" }).observe(loEl);
+    else lo.vis = true;
+    setInterval(loTick, 3800);
+    setInterval(function () { if (lo.want && !of.busy && !lo.busy && !document.hidden && !of.draft) { lo.want = 0; loFlow(); } }, 250);
+    document.addEventListener("visibilitychange", function () { if (document.hidden) loFlush(); });
+    window.addEventListener("pagehide", loFlush);
+    loSave();
   })();
 
   /* ---------- share links ---------- */
