@@ -2268,6 +2268,9 @@ html.en .cr summary{font-family:var(--tech);font-weight:700;letter-spacing:0}
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
   function petSize() { var s = window.innerWidth < 600 ? 60 : 76; pet.w = s; pet.h = Math.round(s * 1.2); petEl.style.setProperty("--pw", s + "px"); }
   function petFloor() { return window.innerHeight - pet.h + 2 + (pet.peek ? Math.round(pet.h * .5) : 0); }
+  // 12/08 手機上讀內容時，小疑縮到左下角只露半個頭，不擋文字
+  function petNook() { return pet.peek && window.innerWidth < 600; }
+  function petMinX() { return petNook() ? -Math.round(pet.w * .42) : 4; }
   function petMaxX() { return Math.max(8, window.innerWidth - pet.w - 70); }
   function petPut() { petEl.style.transform = "translate3d(" + Math.round(pet.x * 10) / 10 + "px," + Math.round(pet.y * 10) / 10 + "px,0)"; }
   function petMood(m, ms) {
@@ -2295,7 +2298,7 @@ html.en .cr summary{font-family:var(--tech);font-weight:700;letter-spacing:0}
     if (!soft) { void petEl.offsetWidth; petEl.classList.add("land"); }
   }
   function petRun() { if (!pet.raf) { pet.last = performance.now(); pet.raf = requestAnimationFrame(petFrame); } }
-  function petPlan() { clearTimeout(petThinkT); if (pet.on && !reduce) petThinkT = setTimeout(petThink, 6500 + Math.random() * 7000); }
+  function petPlan() { clearTimeout(petThinkT); if (pet.on && !reduce) petThinkT = setTimeout(petThink, petNook() && !pet.perch && Math.abs(pet.x - petMinX()) > 2 ? 700 : 6500 + Math.random() * 7000); }
   function petMove(tx, ty, o) {
     o = o || {};
     var dx = tx - pet.x, dy = ty - pet.y, dist = Math.sqrt(dx * dx + dy * dy);
@@ -2433,6 +2436,11 @@ html.en .cr summary{font-family:var(--tech);font-weight:700;letter-spacing:0}
     var idle = Date.now() - lastAct;
     if (idle > 50000) { petYawn(); return; }
     var top = (window.scrollY || 0) < 160, r = Math.random(), fy = petFloor(), tx, onFloor = !pet.perch && Math.abs(pet.y - fy) < 4;
+    if (petNook() && !pet.perch) {
+      if (Math.abs(pet.x - petMinX()) > 2 || !onFloor) { petMove(petMinX(), fy); return; }
+      if (r < .2) { petMood("sus", 1800); petEmote("?"); }
+      petPlan(); return;
+    }
     if (!pet.peek && top && r < .45) {
       var c = SPOTS.filter(function (f) { return f !== pet.perch && f(); });
       if (c.length) { var f = pick(c), p = f(); if (p) { petMove(p.x, p.y, { hop: true, perch: f }); return; } }
@@ -2463,7 +2471,7 @@ html.en .cr summary{font-family:var(--tech);font-weight:700;letter-spacing:0}
   function petPeek(on) {
     if (on === pet.peek) return;
     pet.peek = on;
-    if (pet.on && pet.mode === "idle" && !pet.perch) petMove(pet.x, petFloor());
+    if (pet.on && pet.mode === "idle" && !pet.perch) petMove(petNook() ? petMinX() : clamp(pet.x, 8, petMaxX()), petFloor());
   }
   function petTogPaint() {
     petTog.textContent = T(petPref ? "petOn" : "petOff");
@@ -2582,7 +2590,7 @@ html.en .cr summary{font-family:var(--tech);font-weight:700;letter-spacing:0}
     if (!pet.on) return;
     petSize(); petHush();
     if (pet.perch) petFollow();
-    else if (pet.mode === "idle") { pet.x = clamp(pet.x, 4, petMaxX()); pet.y = petFloor(); petPut(); }
+    else if (pet.mode === "idle") { pet.x = clamp(pet.x, petMinX(), petMaxX()); pet.y = petFloor(); petPut(); }
   });
   (function blink() {
     setTimeout(function () {
