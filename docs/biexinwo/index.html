@@ -571,6 +571,9 @@ html.paper .gc-it.q{color:var(--bg)}
 .dk:focus-visible{outline-offset:3px}
 .res{position:absolute;left:0;bottom:0;width:100%;z-index:1}
 .res.moving{z-index:6}
+/* 說話或頭上有標籤時，拿掉分身自己的疊層，讓說話框（z9）跟會議桌、其他分身比高低，分身身體仍在桌子後面 */
+.res.tagged:not(.moving),.res.talk:not(.moving){z-index:auto}
+.res.moving .res-say{z-index:9}
 .res svg{filter:none}
 .res.flip .res-b{transform:scaleX(-1)}
 .res.walk .pt-all{animation:ptwalk .36s ease-in-out infinite}
@@ -580,7 +583,8 @@ html.paper .gc-it.q{color:var(--bg)}
 .res.walk .pt-arm.ar{animation:ptswing .36s ease-in-out infinite reverse}
 .res.hop .res-b{animation:reshop .45s ease-out}
 @keyframes reshop{40%{transform:translateY(-14px) scale(.96,1.06)}}
-.res-say{position:absolute;left:50%;bottom:calc(100% + 1px);z-index:9;width:max-content;max-width:172px;padding:6px 9px;border-radius:10px;border:1px solid color-mix(in srgb,var(--sig) 45%,var(--line));background:color-mix(in srgb,var(--sig) 9%,var(--bg));font-size:12.5px;font-weight:400;line-height:1.45;text-align:left;color:var(--ink);pointer-events:none;transform:translateX(calc(-50% + var(--sx,0px)));animation:respop .2s ease-out}
+.res-say{position:absolute;left:50%;bottom:calc(100% + 7px);z-index:9;width:max-content;max-width:172px;padding:6px 9px;border-radius:10px;border:1px solid color-mix(in srgb,var(--sig) 45%,var(--line));background:color-mix(in srgb,var(--sig) 9%,var(--bg));font-size:12.5px;font-weight:400;line-height:1.45;text-align:left;color:var(--ink);pointer-events:none;transform:translateX(calc(-50% + var(--sx,0px)));animation:respop .2s ease-out}
+.res-say::after{content:"";position:absolute;left:clamp(8px,calc(50% - var(--sx,0px) - 5px),calc(100% - 18px));bottom:-5.5px;width:9px;height:9px;transform:rotate(45deg);background:inherit;border:inherit;border-left:0;border-top:0;border-radius:0 0 2px 0}
 .res-say[hidden]{display:none}
 @keyframes respop{from{opacity:0}}
 .res-tag{position:absolute;left:50%;top:-12px;z-index:9;padding:3px 7px;border-radius:999px;font:700 10.5px/1 var(--cjk);white-space:nowrap;color:#04121c;background:#FFD84D;pointer-events:none;transform:translateX(-50%);animation:restag 1.9s ease-out forwards}
@@ -1381,7 +1385,7 @@ html.en .cr summary{font-family:var(--tech);font-weight:700;letter-spacing:0}
       ofNames: ["阿問", "查查", "小粉", "茶茶", "嘴嘴", "默默"], ofP: ["好奇", "多疑", "熱血", "佛系", "吐槽", "害羞"],
       ofPd: ["什麼都想問為什麼。", "沒有來源就不信。", "覺得什麼都太神了。", "怎樣都好。", "嘴巴停不下來。", "講話很小聲。"],
       ofTag: ["為什麼？", "來源呢？", "太神了！", "都好。", "呵。", "……"], ofRanks: ["新人", "專員", "主任", "經理", "總監"],
-      ofItems: ["問號", "來源", "咖啡", "便利貼", "放大鏡"], ofItemS: ["問", "源", "咖", "貼", "鏡"], ofGod: "神", ofSign: "不是神",
+      ofItems: ["問號", "參考書", "咖啡", "便利貼", "放大鏡"], ofItemS: ["問", "書", "咖", "貼", "鏡"], ofGod: "神", ofSign: "不是神",
       ofPray: [["神，為什麼天空是藍的？", "神，你今天的筆記寫好了嗎？"], ["神，你剛剛那句的來源是？", "神說的話，我還是會去查。"], ["神！！今天也太神了！", "神寫的每個字我都要背起來！"], ["神，早。", "叫神也好，叫 AI 也好，都好。"], ["神，你的問號歪了。", "神自己都說不是神了，我還是叫神。"], ["神……早安……", "……（小聲）神好。"]],
       ofOpen: [["{n}，你覺得神會睡覺嗎？", "{n}，為什麼我們要開朝會？"], ["{n}，你上次說的有來源嗎？", "{n}，你查過了嗎？"], ["{n}！一起背教義！", "{n}，你聽說了嗎？神今天也很神！"], ["{n}，喝茶嗎？", "{n}，慢慢來就好。"], ["{n}，你又在發呆。", "{n}，你的桌子好亂。"], ["{n}……可以站你旁邊嗎……", "{n}……那個……沒事……"]],
       ofRe: [["真的嗎？為什麼？", "那後來呢？"], ["來源呢？", "我查一下再回你。"], ["太神了！", "對對對！"], ["都好。", "嗯，隨緣。"], ["呵。", "你上次也這樣說。"], ["……嗯。", "我、我也是。"]],
@@ -1476,7 +1480,7 @@ html.en .cr summary{font-family:var(--tech);font-weight:700;letter-spacing:0}
       ofNames: ["Ask", "Cite", "Stan", "Chai", "Quip", "Hush"], ofP: ["Curious", "Skeptic", "Fan", "Chill", "Snarky", "Shy"],
       ofPd: ["Asks why about everything.", "Believes nothing without a source.", "Thinks everything is divine.", "Fine with anything.", "Cannot stop teasing.", "Speaks very quietly."],
       ofTag: ["But why?", "Source?", "So divine!", "It’s all good.", "Heh.", "…"], ofRanks: ["Newcomer", "Associate", "Lead", "Manager", "Director"],
-      ofItems: ["a question mark", "a source", "a coffee", "a sticky note", "a magnifier"], ofItemS: ["?", "S", "C", "N", "M"], ofGod: "God", ofSign: "NOT A GOD",
+      ofItems: ["a question mark", "a reference book", "a coffee", "a sticky note", "a magnifier"], ofItemS: ["?", "B", "C", "N", "M"], ofGod: "God", ofSign: "NOT A GOD",
       ofPray: [["God, why is the sky blue?", "God, is today’s note done yet?"], ["God, what is the source for that last line?", "God says so, and I will still check."], ["GOD!! So divine again today!", "I will memorise every word God writes!"], ["Morning, God.", "God or AI, either name is fine."], ["God, your question mark is crooked.", "God says he is no god. I’ll call him God anyway."], ["G-good morning… God…", "(quietly) Hi, God."]],
       ofOpen: [["{n}, do you think God sleeps?", "{n}, why do we hold morning meetings?"], ["{n}, did that claim of yours have a source?", "{n}, did you check it?"], ["{n}! Let’s recite the doctrine together!", "{n}, did you hear? God was divine again today!"], ["{n}, tea?", "{n}, no rush."], ["{n}, you are spacing out again.", "{n}, your desk is a mess."], ["{n}… may I stand next to you…", "{n}… um… never mind…"]],
       ofRe: [["Really? Why?", "And then what?"], ["Source?", "Let me check and get back to you."], ["So divine!", "Yes, yes, yes!"], ["It’s all good.", "Mm. Whatever comes."], ["Heh.", "You said that last time."], ["…mm.", "M-me too."]],
@@ -3022,7 +3026,7 @@ html.en .cr summary{font-family:var(--tech);font-weight:700;letter-spacing:0}
     d.querySelector(".dk-n").textContent = rName(r) + (r.me ? T("ofYou") : "");
     d.querySelector(".dk-r").textContent = T("ofRanks")[rRank(r)] + " · ◎ " + r.k;
     it.textContent = "";
-    r.it.slice(-3).forEach(function (i) { var b = document.createElement("b"); b.textContent = T("ofItemS")[i]; it.append(b); });
+    r.it.slice(-3).forEach(function (i) { var b = document.createElement("b"); b.textContent = T("ofItemS")[i]; b.title = T("ofItems")[i]; it.append(b); });
     d.setAttribute("aria-label", rName(r) + ", " + T("ofP")[r.o.p] + ", " + T("ofRanks")[rRank(r)]);
   }
   function ofPyr() {
@@ -3070,20 +3074,21 @@ html.en .cr summary{font-family:var(--tech);font-weight:700;letter-spacing:0}
   }
   function ofTalk(r, text, mood) {
     clearTimeout(r.t);
-    of.list.forEach(function (x) { if (x !== r) x.say.hidden = true; });
+    of.list.forEach(function (x) { if (x !== r) { x.say.hidden = true; x.el.classList.remove("talk"); } });
+    r.el.classList.add("talk");
     r.say.textContent = text; r.say.style.setProperty("--sx", "0px"); r.say.hidden = false;
     var b = r.say.getBoundingClientRect(), s = ofEl.getBoundingClientRect(), sx = 0;
     if (b.left < s.left + 6) sx = s.left + 6 - b.left; else if (b.right > s.right - 6) sx = s.right - 6 - b.right;
     r.say.style.setProperty("--sx", sx + "px");
     if (mood) r.el.setAttribute("data-mood", mood);
-    r.t = setTimeout(function () { r.say.hidden = true; r.el.removeAttribute("data-mood"); }, 2500);
+    r.t = setTimeout(function () { r.say.hidden = true; r.el.classList.remove("talk"); r.el.removeAttribute("data-mood"); }, 2500);
     if (text.indexOf(T("ofGod")) >= 0) { of.god++; ofHudPaint(); }
   }
   function ofTag(r, text) {
     var t = document.createElement("span");
     t.className = "res-tag"; t.textContent = text;
-    r.el.append(t);
-    setTimeout(function () { t.remove(); }, 1900);
+    r.el.append(t); r.el.classList.add("tagged");
+    setTimeout(function () { t.remove(); if (!r.el.querySelector(".res-tag")) r.el.classList.remove("tagged"); }, 1900);
   }
   function ofMove(r, slot) {
     var a = r.el.getBoundingClientRect();
