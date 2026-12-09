@@ -627,6 +627,213 @@ def cal2027():
     wb.save(os.path.join(OUT, 'calendar-2027.xlsx'))
 
 
+# ------------------------------------------------------------------ 估價單（材料／工資分列）
+def estimate():
+    wb = Workbook()
+    ws = wb.active
+    ws.title = '估價單'
+    widths(ws, {'A': 10, 'B': 32, 'C': 8, 'D': 7, 'E': 13, 'F': 13, 'G': 15, 'H': 16})
+    ws.row_dimensions[1].height = 40
+    merged(ws, 'A1:H1', '估　價　單', font(22, True, BRAND), al=CENTER, border=False)
+    ws.row_dimensions[2].height = 26
+    merged(ws, 'A2:H2', '範例水電有限公司', font(14, True), INPUT, CENTER)
+    merged(ws, 'A3:H3', '統一編號：00000000　｜　電話：02-0000-0000　｜　地址：台北市中正區範例路 1 號', font(10), INPUT, CENTER)
+
+    left = ['客戶名稱', '聯絡人', '聯絡電話', '施工地點']
+    left_v = ['範例餐飲有限公司', '王店長', '02-0000-0000', '台北市中正區範例路 2 號 1 樓']
+    right = ['估價單號', '估價日期', '有效天數', '估價有效至']
+    right_v = ['E-2027-001', dt.date(2027, 1, 11), 15]
+    for i in range(4):
+        r = 5 + i
+        ws.row_dimensions[r].height = 22
+        put(ws, f'A{r}', left[i], font(10, True), BRAND_LT, CENTER)
+        merged(ws, f'B{r}:D{r}', left_v[i], font(), INPUT)
+        put(ws, f'F{r}', right[i], font(10, True), BRAND_LT, CENTER)
+        if i < 3:
+            merged(ws, f'G{r}:H{r}', right_v[i], font(), INPUT, LEFT, 'yyyy/mm/dd' if i == 1 else None)
+        else:
+            merged(ws, f'G{r}:H{r}', '=IF(OR(G6="",G7=""),"",G6+G7)', font(), None, LEFT, 'yyyy/mm/dd')
+
+    heads = ['項次', '項目／規格說明', '數量', '單位', '材料單價', '工資單價', '金額', '備註']
+    ws.row_dimensions[10].height = 24
+    for i, h in enumerate(heads):
+        put(ws, f'{L(i + 1)}10', h, font(11, True, 'FFFFFF'), BRAND, CENTER)
+    demo = [('廚房水龍頭更換', 2, '組', 1800, 600, '含零件'),
+            ('天花板 LED 崁燈安裝', 12, '盞', 350, 200, '色溫 4000K'),
+            ('舊燈具拆除及清運', 1, '式', None, 1500, None)]
+    first, last = 11, 28
+    for r in range(first, last + 1):
+        ws.row_dimensions[r].height = 21
+        put(ws, f'A{r}', f'=IF(B{r}="","",ROW()-10)', al=CENTER)
+        put(ws, f'B{r}', fl=INPUT)
+        put(ws, f'C{r}', fl=INPUT, al=CENTER)
+        put(ws, f'D{r}', fl=INPUT, al=CENTER)
+        put(ws, f'E{r}', fl=INPUT, al=RIGHT, nf='#,##0')
+        put(ws, f'F{r}', fl=INPUT, al=RIGHT, nf='#,##0')
+        put(ws, f'G{r}', f'=IF(OR(C{r}="",AND(E{r}="",F{r}="")),"",C{r}*(N(E{r})+N(F{r})))', al=RIGHT, nf='#,##0')
+        put(ws, f'H{r}', fl=INPUT)
+    for i, d in enumerate(demo):
+        for col, v in zip('BCDEFH', d):
+            if v is not None:
+                ws[f'{col}{first + i}'] = v
+
+    rng_c, rng_e, rng_f, rng_g = (f'{c}{first}:{c}{last}' for c in 'CEFG')
+    for r in range(29, 37):
+        ws.row_dimensions[r].height = 21
+
+    def lab(row, text, strong=False):
+        merged(ws, f'E{row}:F{row}', text, font(11 if strong else 10, True, 'FFFFFF' if strong else '222222'),
+               BRAND if strong else BRAND_LT, CENTER)
+
+    lab(29, '材料合計')
+    put(ws, 'G29', f'=SUMPRODUCT({rng_c},{rng_e})', al=RIGHT, nf='#,##0')
+    lab(30, '工資合計')
+    put(ws, 'G30', f'=SUMPRODUCT({rng_c},{rng_f})', al=RIGHT, nf='#,##0')
+    lab(31, '小計（未稅）')
+    put(ws, 'G31', f'=SUM({rng_g})', font(11, True), al=RIGHT, nf='#,##0')
+    lab(32, '優惠折讓（－）')
+    put(ws, 'G32', 900, font(), INPUT, RIGHT, '#,##0')
+    put(ws, 'E33', '營業稅率', font(10, True), BRAND_LT, CENTER)
+    put(ws, 'F33', 0.05, font(), INPUT, CENTER, '0%')
+    put(ws, 'G33', '=ROUND((G31-N(G32))*N(F33),0)', al=RIGHT, nf='#,##0')
+    lab(34, '總計（含稅）', True)
+    put(ws, 'G34', '=G31-N(G32)+G33', font(13, True, BRAND), al=RIGHT, nf='"NT$ "#,##0')
+    put(ws, 'E35', '訂金比例', font(10, True), BRAND_LT, CENTER)
+    put(ws, 'F35', 0.3, font(), INPUT, CENTER, '0%')
+    put(ws, 'G35', '=ROUND(G34*N(F35),0)', al=RIGHT, nf='#,##0')
+    lab(36, '完工尾款')
+    put(ws, 'G36', '=G34-G35', font(11, True, RED), al=RIGHT, nf='#,##0')
+
+    merged(ws, 'A29:D29', '備註／施工說明', font(10, True), BRAND_LT)
+    merged(ws, 'A30:D36',
+           '1. 本估價單為預估金額，實際費用依現場施作數量結算。\n2. 付款方式：開工前付訂金，完工驗收後付清尾款。\n3. 未列入本單的追加項目，另行估價。',
+           font(10), INPUT, TOPLEFT)
+    merged(ws, 'A38:D38', '估價人簽章', font(10, True), BRAND_LT, CENTER)
+    merged(ws, 'F38:H38', '客戶確認簽章／日期', font(10, True), BRAND_LT, CENTER)
+    merged(ws, 'A39:D41')
+    merged(ws, 'F39:H41')
+    page(ws, area='A1:H41')
+    guide(wb, '估價單範本', [
+        '在第 2–3 列填入你的公司（店家）名稱、統編、電話與地址。',
+        '填寫客戶資料、施工地點、估價單號與估價日期；「估價有效至」會依「有效天數」自動算出。',
+        '明細逐列填項目、數量、單位，再分別填「材料單價」與「工資單價」；只有材料或只有工資時，另一欄留白即可。',
+        '金額＝數量 ×（材料單價＋工資單價）。材料合計、工資合計與未稅小計會自動加總。',
+        '「優惠折讓」填要扣掉的金額，沒有就填 0 或留白；營業稅以折讓後的金額計算，四捨五入到元。',
+        '營業稅率預設 5%；只報未稅價時把稅率改成 0% 即可。實際是否加收營業稅，請依你的營業登記與開立發票方式判斷。',
+        '稅率依據：加值型及非加值型營業稅法第 10 條（稅率 5%–10%，徵收率由行政院定之），財政部稅務入口網說明目前稅率為 5%。來源：全國法規資料庫、財政部稅務入口網（2026/12 查詢）。',
+        '「訂金比例」預設 30%，可自行修改；訂金與完工尾款會自動算出。',
+        '明細共 18 列；需要更多列時，在第 28 列上方插入列並向下複製公式。',
+        '列印或另存 PDF：版面已設定為 A4 直式、一頁寬。'])
+    wb.save(os.path.join(OUT, 'estimate.xlsx'))
+
+
+# ------------------------------------------------------------------ 收據（一式兩聯、金額自動轉國字大寫）
+def receipt():
+    import re
+    wb = Workbook()
+    ws = wb.active
+    ws.title = '收據'
+    widths(ws, dict({'A': 13, 'J': 16}, **{c: 10 for c in 'BCDEFGHI'}))
+    units = ['仟萬', '佰萬', '拾萬', '萬', '仟', '佰', '拾', '元']
+    hd = font(10, True)
+    wh = font(11, True, 'FFFFFF')
+    heights = {1: 32, 2: 19, 3: 19, 4: 24, 5: 24, 6: 22, 7: 22, 8: 22, 9: 22, 10: 22, 11: 24, 12: 19, 13: 28,
+               14: 24, 15: 22, 16: 22, 17: 18, 18: 18, 19: 18}
+    demo = [('2027 年 1 月份管理費', 1, 2400), ('汽車停車位清潔費（1 月）', 1, 500), ('感應磁扣工本費', 2, 150)]
+
+    def one(o, mirror, label):
+        """畫一聯。o＝往下位移的列數；mirror＝True 時，填寫欄全部改成帶入第一聯的公式。"""
+        def cell(rng, value=None, f=None, fl=None, al=None, nf=None, border=True):
+            rng = re.sub(r'\d+', lambda m: str(int(m.group()) + o), rng)
+            return (merged if ':' in rng else put)(ws, rng, value, f, fl, al, nf, border)
+
+        def inp(rng, value=None, al=None, nf=None, f=None):
+            src = rng.split(':')[0]
+            if mirror:
+                return cell(rng, f'=IF({src}="","",{src})', f, None, al, nf)
+            return cell(rng, value, f, INPUT, al, nf)
+
+        for r, h in heights.items():
+            ws.row_dimensions[r + o].height = h
+        cell('A1:J1', '收　　據', font(22, True, BRAND), al=CENTER, border=False)
+        cell('A2:E3', label, font(10, True, '666666'), al=LEFT, border=False)
+        cell('G2:H2', '收據編號', hd, BRAND_LT, CENTER)
+        inp('I2:J2', 'R-2027-001', CENTER)
+        cell('G3:H3', '開立日期', hd, BRAND_LT, CENTER)
+        inp('I3:J3', dt.date(2027, 1, 15), CENTER, 'yyyy/mm/dd')
+        cell('A4', '茲收到', hd, BRAND_LT, CENTER)
+        inp('B4:J4', '王小明（A 棟 3 樓）', f=font(12, True))
+        cell('A5', '付款人統編', hd, BRAND_LT, CENTER)
+        inp('B5:E5')
+        cell('F5:G5', '收款方式', hd, BRAND_LT, CENTER)
+        inp('H5:J5', '現金', CENTER)
+        cell('A6', '項次', wh, BRAND, CENTER)
+        cell('B6:F6', '收款項目／事由', wh, BRAND, CENTER)
+        cell('G6', '數量', wh, BRAND, CENTER)
+        cell('H6:I6', '單價', wh, BRAND, CENTER)
+        cell('J6', '金額', wh, BRAND, CENTER)
+        for i in range(4):
+            r = 7 + i
+            a = r + o
+            d = demo[i] if i < len(demo) else (None, None, None)
+            cell(f'A{r}', f'=IF(B{a}="","",ROW()-{6 + o})', al=CENTER)
+            inp(f'B{r}:F{r}', d[0])
+            inp(f'G{r}', d[1], CENTER)
+            inp(f'H{r}:I{r}', d[2], RIGHT, '#,##0')
+            cell(f'J{r}', f'=IF(OR(G{a}="",H{a}=""),"",G{a}*H{a})', al=RIGHT, nf='#,##0')
+        t = f'$J${11 + o}'
+        cell('A11:I11', '合計（新台幣）　', hd, BRAND_LT, RIGHT)
+        cell('J11', f'=ROUND(SUM(J{7 + o}:J{10 + o}),0)', font(13, True, BRAND), al=RIGHT, nf='"NT$ "#,##0')
+        cell('A12:A13', '金額大寫\n（新台幣）', hd, BRAND_LT, CENTER)
+        for i, u in enumerate(units):
+            c = 'BCDEFGHI'[i]
+            cell(f'{c}12', u, font(9, True), BRAND_LT, CENTER)
+            cell(f'{c}13',
+                 f'=IF(OR({t}<0,{t}>99999999),"－",MID("零壹貳參肆伍陸柒捌玖",MOD(INT({t}/10^{7 - i}),10)+1,1))',
+                 font(15, True), al=CENTER)
+        cell('J12:J13', '整', font(13, True), al=CENTER)
+        cell('A14', '備註', hd, BRAND_LT, CENTER)
+        inp('B14:J14', '現金收訖')
+        cell('A15', '收款單位', hd, BRAND_LT, CENTER)
+        inp('B15:F15', '範例社區管理委員會')
+        cell('G15:H15', '統一編號', hd, BRAND_LT, CENTER)
+        inp('I15:J15', '00000000', CENTER)
+        cell('A16', '地　　址', hd, BRAND_LT, CENTER)
+        inp('B16:F16', '台北市中正區範例路 1 號')
+        cell('G16:H16', '電　　話', hd, BRAND_LT, CENTER)
+        inp('I16:J16', '02-0000-0000', CENTER)
+        cell('A17:A19', '經手人', hd, BRAND_LT, CENTER)
+        inp('B17:D19', '陳小華', CENTER)
+        cell('E17:F19', '收款單位\n簽　　章', hd, BRAND_LT, CENTER)
+        cell('G17:J19')
+
+    one(0, False, '第一聯　收執聯（交付款人收執）')
+    for c in ws['A20:J20'][0]:
+        c.border = Border(bottom=Side(style='dashed', color='888888'))
+    ws.row_dimensions[20].height = 10
+    ws.row_dimensions[21].height = 16
+    merged(ws, 'A21:J21', '請沿虛線裁開：上半張第一聯交給付款人，下半張第二聯自行留存', font(9, color='888888'), al=CENTER, border=False)
+    ws.row_dimensions[22].height = 6
+    one(22, True, '第二聯　存根聯（開立人留存，內容自動帶入）')
+    dv = DataValidation(type='list', formula1='"現金,匯款,支票,信用卡,其他"', allow_blank=True)
+    ws.add_data_validation(dv)
+    dv.add('H5')
+    page(ws, area='A1:J41')
+    ws.page_setup.fitToHeight = 1
+    guide(wb, '收據範本', [
+        '只要填上半張（第一聯）的淺黃色格子；下半張（第二聯存根聯）會自動帶入相同內容，不用重填。',
+        '填收據編號、開立日期、付款人（茲收到）與收款方式（下拉選單）；付款人統編沒有可留白。',
+        '在明細填收款項目、數量與單價，金額與合計會自動計算（最多 4 項，合計四捨五入到元）。',
+        '「金額大寫」會依合計自動換成國字大寫（壹、貳、參…）；沒用到的高位數自動補「零」，避免事後被加寫。',
+        '大寫欄位最高到仟萬位（99,999,999 元），超過時會顯示「－」。',
+        '把收款單位、統編、地址、電話與經手人改成你的資料；列印後沿虛線裁開，簽章後把第一聯交給付款人。',
+        '收據不是統一發票：應開立統一發票的營業人仍須依規定開立發票；小規模營業人等得掣發普通收據（加值型及非加值型營業稅法第 32 條）。',
+        '提醒：依印花稅法第 5、7 條，銀錢收據每件按金額千分之四，由立據人貼印花稅票；兼具營業發票性質者不在課徵範圍。',
+        '是否需要貼印花、有無免稅規定，請向所在地的地方稅稽徵機關確認。法條來源：全國法規資料庫 law.moj.gov.tw（2026/12 查詢）。',
+        '列印或另存 PDF：版面已設定為 A4 直式一頁（上下兩聯）。'])
+    wb.save(os.path.join(OUT, 'receipt.xlsx'))
+
+
 if __name__ == '__main__':
     bill('quote')
     bill('pay')
@@ -634,4 +841,6 @@ if __name__ == '__main__':
     ledger()
     inventory()
     cal2027()
+    estimate()
+    receipt()
     print('done', sorted(os.listdir(OUT)))
